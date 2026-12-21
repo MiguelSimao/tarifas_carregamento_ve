@@ -212,15 +212,7 @@
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
                   "max": 43.0,
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "max": 43.0,
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -651,15 +643,7 @@
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
                   "max": 43.0,
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "max": 43.0,
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -1462,15 +1446,7 @@
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
                   "max": 43.0,
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "max": 43.0,
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -2288,14 +2264,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -2539,14 +2508,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -2790,14 +2752,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -3052,14 +3007,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1506,
@@ -3314,14 +3262,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1506,
@@ -3576,14 +3517,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1506,
@@ -3826,14 +3760,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -3915,14 +3842,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -4004,14 +3924,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -4093,14 +4006,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -4226,14 +4132,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -4445,14 +4344,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.249,
@@ -4683,14 +4575,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -4932,14 +4817,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -5181,14 +5059,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -5430,14 +5301,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -5855,14 +5719,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -6644,14 +6501,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1697,
@@ -9598,14 +9448,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -9849,14 +9692,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -10100,14 +9936,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.12,
@@ -10876,14 +10705,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -10974,14 +10796,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -11072,14 +10887,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -11170,14 +10978,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -11312,14 +11113,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -11540,14 +11334,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -11777,14 +11564,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -11884,14 +11664,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -11991,14 +11764,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -12098,14 +11864,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -12249,14 +12008,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -12486,14 +12238,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1606,
@@ -12723,14 +12468,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -12964,14 +12702,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -13205,14 +12936,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.169,
@@ -13532,14 +13256,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1729,
@@ -13873,14 +13590,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1729,
@@ -14214,14 +13924,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1729,
@@ -14562,14 +14265,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.15,
@@ -14811,14 +14507,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.15,
@@ -15060,14 +14749,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.15,
@@ -15319,14 +15001,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -15417,14 +15092,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -15515,14 +15183,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -15613,14 +15274,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -15755,14 +15409,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -15983,14 +15630,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.19,
@@ -16227,14 +15867,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -16325,14 +15958,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -16423,14 +16049,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -16521,14 +16140,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -16663,14 +16275,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -16891,14 +16496,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2149,
@@ -17136,14 +16734,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -17209,14 +16800,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -17324,14 +16908,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -17397,14 +16974,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -17512,14 +17082,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -17585,14 +17148,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -17700,14 +17256,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -17817,14 +17366,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -17976,14 +17518,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -18179,14 +17714,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -18424,14 +17952,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1977,
@@ -18627,14 +18148,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1719,
@@ -18872,14 +18386,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -18945,14 +18452,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -19060,14 +18560,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -19133,14 +18626,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -19248,14 +18734,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -19321,14 +18800,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -19436,14 +18908,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -19553,14 +19018,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -19712,14 +19170,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -19915,14 +19366,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -20160,14 +19604,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1762,
@@ -20363,14 +19800,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1504,
@@ -20628,14 +20058,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2778,
@@ -20687,14 +20110,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2778,
@@ -20746,14 +20162,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2778,
@@ -20814,14 +20223,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2222,
@@ -20882,14 +20284,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2222,
@@ -20950,14 +20345,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2222,
@@ -21092,14 +20480,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2486,
@@ -21152,14 +20533,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2486,
@@ -21212,14 +20586,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2486,
@@ -21281,14 +20648,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1989,
@@ -21350,14 +20710,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1989,
@@ -21419,14 +20772,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1989,
@@ -21495,14 +20841,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.225,
@@ -21561,14 +20900,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.225,
@@ -21627,14 +20959,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.225,
@@ -21693,14 +21018,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -21759,14 +21077,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -21825,14 +21136,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -21893,14 +21197,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.195,
@@ -21961,14 +21258,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.195,
@@ -22029,14 +21319,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.195,
@@ -22094,14 +21377,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -22331,14 +21607,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -22568,14 +21837,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -22805,14 +22067,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -23218,14 +22473,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -23995,14 +23243,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -24780,14 +24021,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -25025,14 +24259,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -25270,14 +24497,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -25515,14 +24735,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -25936,14 +25149,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -26721,14 +25927,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.17,
@@ -27531,14 +26730,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -27640,14 +26832,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -27749,14 +26934,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -27847,14 +27025,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -27945,14 +27116,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -28043,14 +27207,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.25,
@@ -28174,14 +27331,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -28335,14 +27485,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -28496,14 +27639,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -28657,14 +27793,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -28818,14 +27947,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -28979,14 +28101,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -29122,14 +28237,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -29265,14 +28373,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -29408,14 +28509,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.24,
@@ -29624,14 +28718,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -29873,14 +28960,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -30122,14 +29202,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -30387,14 +29460,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1499,
@@ -30673,14 +29739,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1499,
@@ -30959,14 +30018,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1499,
@@ -31291,14 +30343,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31332,14 +30377,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31412,14 +30450,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31453,14 +30484,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31533,14 +30557,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31574,14 +30591,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31655,14 +30665,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31696,14 +30699,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31777,14 +30773,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31818,14 +30807,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31899,14 +30881,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -31940,14 +30915,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32021,14 +30989,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32062,14 +31023,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32143,14 +31097,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32184,14 +31131,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32265,14 +31205,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32306,14 +31239,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2868,
@@ -32383,14 +31309,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.148,
@@ -32632,14 +31551,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.148,
@@ -32881,14 +31793,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.148,
@@ -33159,14 +32064,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -33503,14 +32401,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,
@@ -33847,14 +32738,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2,

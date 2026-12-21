@@ -473,7 +473,57 @@ def _generate_tariffs_for_restriction(
                     elif discount.flat is not None:
                         t.price = round(max(0.0, t.price - discount.flat), 4)
 
-    return generated_tariffs
+    return _merge_contiguous_tariffs(generated_tariffs)
+
+
+def _merge_contiguous_tariffs(tariffs: list[Tariff]) -> list[Tariff]:
+    """Merge tariffs that are identical except for contiguous or overlapping start_date/end_date ranges."""
+    merged: list[Tariff] = []
+    by_key: dict[str, list[int]] = {}
+
+    for t in tariffs:
+        if t.start_date is None:
+            merged.append(t)
+            continue
+
+        key = t.model_dump_json(exclude={"start_date", "end_date"})
+        candidate_indices = by_key.get(key)
+        if not candidate_indices:
+            by_key[key] = [len(merged)]
+            merged.append(t)
+            continue
+
+        t_start = datetime.date.fromisoformat(t.start_date)
+        merged_into_existing = False
+
+        for idx in candidate_indices:
+            existing = merged[idx]
+            if existing.start_date is None:
+                continue
+            ex_start = datetime.date.fromisoformat(existing.start_date)
+            if existing.end_date is None:
+                if t_start >= ex_start:
+                    merged_into_existing = True
+                    break
+            else:
+                ex_end = datetime.date.fromisoformat(existing.end_date)
+                if t_start <= ex_end + datetime.timedelta(days=1):
+                    if t_start < ex_start:
+                        existing.start_date = t.start_date
+                    if t.end_date is None:
+                        existing.end_date = None
+                    else:
+                        t_end = datetime.date.fromisoformat(t.end_date)
+                        if t_end > ex_end:
+                            existing.end_date = t.end_date
+                    merged_into_existing = True
+                    break
+
+        if not merged_into_existing:
+            candidate_indices.append(len(merged))
+            merged.append(t)
+
+    return merged
 
 
 def is_discount_applied_in_byoe(discount: Discount | None) -> bool:

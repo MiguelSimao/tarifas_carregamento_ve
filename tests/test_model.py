@@ -454,6 +454,9 @@ def test_byoe_date_based_regulated_fee_matching():
     ]
     ceme_both = [t for t in tariffs_both if t.mobie_fee_type == MobieFeeType.CEME]
     assert len(ceme_both) == 2
+    # IEC is identical (0.0010) across 2026 & 2027 -> merged into a single open-ended condition
+    iec_both = [t for t in tariffs_both if t.mobie_fee_type == MobieFeeType.IEC]
+    assert [(t.price, t.start_date, t.end_date) for t in iec_both] == [(0.0010, "2026-01-01", None)]
 
     # 4. Mid-year plan keeps the regulated fee's own start/end dates (not clamped to plan dates)
     plan_mid = expand_byoe_plan(

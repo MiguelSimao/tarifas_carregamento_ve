@@ -7445,7 +7445,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7479,8 +7478,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1927,
@@ -7501,7 +7499,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2826,
@@ -7522,7 +7522,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2106,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.3089,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7533,7 +7585,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7567,8 +7618,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1927,
@@ -7589,7 +7639,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2826,
@@ -7610,7 +7662,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2106,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.3089,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7621,7 +7725,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7655,8 +7758,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1927,
@@ -7677,7 +7779,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2826,
@@ -7698,7 +7802,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2106,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.3089,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7709,7 +7865,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7754,13 +7909,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2142,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2341,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7771,7 +7939,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7816,13 +7983,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2142,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2341,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7833,7 +8013,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7878,13 +8057,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.2142,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2341,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7895,7 +8087,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7945,8 +8136,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1542,
@@ -7967,7 +8157,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2261,
@@ -7988,7 +8180,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1685,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2471,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -7999,7 +8243,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8049,8 +8292,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1542,
@@ -8071,7 +8313,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2261,
@@ -8092,7 +8336,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1685,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2471,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8103,7 +8399,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8153,8 +8448,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1542,
@@ -8175,7 +8469,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2261,
@@ -8196,7 +8492,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1685,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2471,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8207,7 +8555,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8258,13 +8605,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1875,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2048,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8275,7 +8635,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8326,13 +8685,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1875,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2048,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8343,7 +8715,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8394,13 +8765,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1875,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2048,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8411,7 +8795,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8464,8 +8847,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1349,
@@ -8486,7 +8868,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.1978,
@@ -8507,7 +8891,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1474,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2162,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8518,7 +8954,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8571,8 +9006,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1349,
@@ -8593,7 +9027,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.1978,
@@ -8614,7 +9050,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1474,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2162,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8625,7 +9113,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8678,8 +9165,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1349,
@@ -8700,7 +9186,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.1978,
@@ -8721,7 +9209,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1474,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2162,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8732,7 +9272,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8782,13 +9321,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.241,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2633,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8799,7 +9351,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8849,13 +9400,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.241,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2633,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8866,7 +9430,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8916,13 +9479,26 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.241,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.2633,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -8933,7 +9509,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -8985,8 +9560,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1734,
@@ -9007,7 +9581,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2543,
@@ -9028,7 +9604,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1895,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.278,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -9039,7 +9667,6 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -9091,8 +9718,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1734,
@@ -9113,7 +9739,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2543,
@@ -9134,7 +9762,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1895,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.278,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -9145,7 +9825,6 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
-          "end_date": "2026-12-31",
           "cost": 25.0,
           "months": 12,
           "payment_methods": [
@@ -9197,8 +9876,7 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
+                  "start_date": "2026-01-01"
                 },
                 {
                   "price": 0.1734,
@@ -9219,7 +9897,9 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.2543,
@@ -9240,7 +9920,59 @@
                         7
                       ]
                     }
-                  ]
+                  ],
+                  "start_date": "2026-07-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.052,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.1895,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.278,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2027-01-01"
                 }
               ]
             }
@@ -9578,6 +10310,9 @@
           "networks": [
             {
               "network_id": "MOBIE",
+              "excluded_cpos": [
+                "ENBL"
+              ],
               "tariffs": [
                 {
                   "price": 0.1088,
@@ -9829,6 +10564,9 @@
           "networks": [
             {
               "network_id": "MOBIE",
+              "excluded_cpos": [
+                "ENBL"
+              ],
               "tariffs": [
                 {
                   "price": 0.1088,

@@ -49,3 +49,7 @@ providers:
     byoe:
       fora_vazio: 0.175
       vazio: 0.175
+    networks:
+    - network_id: MOBIE
+      excluded_cpos: 
+      - ENBL

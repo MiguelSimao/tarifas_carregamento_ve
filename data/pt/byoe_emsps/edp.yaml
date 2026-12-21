@@ -63,6 +63,16 @@ providers:
     networks:
     - network_id: MOBIE
 
+  - name: CEME Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.3089
+      vazio: 0.2106
+
   - name: CEME Casa
     country_code: PT
     regions:
@@ -91,6 +101,15 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
+  - name: CEME Casa
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2341
 
   - name: CEME Casa Bi-horário
     country_code: PT
@@ -125,6 +144,16 @@ providers:
       excluded_cpos: 
       - EDPC
 
+  - name: CEME Casa Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.2471
+      vazio: 0.1685
+
   - name: CEME Casa + UVE
     country_code: PT
     regions:
@@ -158,6 +187,15 @@ providers:
     - network_id: MOBIE
       excluded_cpos: 
       - EDPC
+
+  - name: CEME Casa + UVE
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2048
 
   - name: CEME Casa + UVE Bi-horário
     country_code: PT
@@ -195,6 +233,16 @@ providers:
       excluded_cpos: 
       - EDPC
 
+  - name: CEME Casa + UVE Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.2162
+      vazio: 0.1474
+
   - name: CEME UVE
     country_code: PT
     regions:
@@ -227,6 +275,15 @@ providers:
     - network_id: MOBIE
       excluded_cpos: 
       - EDPC
+
+  - name: CEME UVE
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2633
 
   - name: CEME UVE Bi-horário
     country_code: PT
@@ -262,3 +319,13 @@ providers:
     - network_id: MOBIE
       excluded_cpos: 
       - EDPC
+
+  - name: CEME UVE Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.278
+      vazio: 0.1895

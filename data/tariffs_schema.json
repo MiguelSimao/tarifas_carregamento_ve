@@ -1172,19 +1172,6 @@
           "description": "Maximum observed/average session power in kW",
           "title": "Max Power Avg"
         },
-        "power_avg": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Reference observed/average session power in kW (for nearest-power matching)",
-          "title": "Power Avg"
-        },
         "start_after": {
           "anyOf": [
             {
@@ -1359,19 +1346,6 @@
           "description": "Maximum observed/average session power in kW",
           "title": "Max Power Avg"
         },
-        "power_avg": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Reference observed/average session power in kW (for nearest-power matching)",
-          "title": "Power Avg"
-        },
         "price": {
           "title": "Price",
           "type": "number"
@@ -1505,7 +1479,7 @@
   },
   "properties": {
     "schema_version": {
-      "default": "1.1",
+      "default": "2.0",
       "title": "Schema Version",
       "type": "string"
     },

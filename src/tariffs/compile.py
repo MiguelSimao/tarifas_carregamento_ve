@@ -17,7 +17,7 @@ from .regulated_fees import (
 )
 from .validate import _cross_validate_tariff_doc
 
-DEFAULT_OUTPUT_PATH = os.path.join("data", "tariffs_master.json")
+DEFAULT_OUTPUT_PATH = os.path.join("data", "tariffs_main.json")
 
 
 def main():

@@ -26,9 +26,9 @@ repos:
     types: [ yaml ]
   - id: compile-tariff-yaml
     name: Compile Tariff YAML
-    description: Compile individual tariff YAML files into data/tariffs_master.json.
+    description: Compile individual tariff YAML files into data/tariffs_main.json.
     language: system
-    entry: uv run tariffs-compile -o data/tariffs_master.json
+    entry: uv run tariffs-compile -o data/tariffs_main.json
     pass_filenames: false
     files: ^data/.+\.yaml$
     types: [ yaml ]

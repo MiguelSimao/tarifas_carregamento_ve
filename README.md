@@ -6,7 +6,7 @@ Dataset open-source e especificações para tarifas de carregamento de veículos
 
 ## Visão Geral
 
-Este repositório contém a definição de tarifários de CPOs (Charge Point Operators) e MSPs (Mobility Service Providers). Os dados são fornecidos em formato **YAML** e validados automaticamente com schemas em **Pydantic**. Os ficheiros são compilados num dataset central consolidado (`data/tariffs_master.json`).
+Este repositório contém a definição de tarifários de CPOs (Charge Point Operators) e MSPs (Mobility Service Providers). Os dados são fornecidos em formato **YAML** e validados automaticamente com schemas em **Pydantic**. Os ficheiros são compilados num dataset central consolidado (`data/tariffs_main.json`).
 
 ---
 
@@ -29,7 +29,7 @@ Apesar de ser uma DSL de alto nível, o modelo mantém **compatibilidade concetu
 tarifas_carregamento_ve/
 ├── data/
 │   ├── tariffs_schema.json    # Schema JSON
-│   ├── tariffs_master.json    # Dataset consolidado
+│   ├── tariffs_main.json      # Dataset consolidado
 │   ├── raw/                   # Extrações brutas / intermédias (ignorado no git)
 │   └── pt/                    # Tarifários (Portugal) em formato YAML
 │       ├── continente.yaml
@@ -40,7 +40,7 @@ tarifas_carregamento_ve/
 │   └── tariffs/
 │       ├── model.py           # Modelos Pydantic
 │       ├── validate.py        # Validador de YAMLs
-│       ├── compile.py         # Compilador para data/tariffs_master.json
+│       ├── compile.py         # Compilador para data/tariffs_main.json
 │       ├── generate_schema.py # Gerador de schema JSON
 │       ├── supercharger/      # Módulo e CLI de Superchargers (Tesla)
 │       │   ├── cli.py         # Interface de linha de comandos
@@ -100,6 +100,14 @@ O repositório inclui uma ferramenta CLI que obtém os tarifários mais recentes
   uv run tariffs-validate
   uv run tariffs-compile
   ```
+
+
+---
+
+## Migrações
+
+Para migrar consumidores de dados e ficheiros YAML da versão **1.0** para a **2.0**, consulte [docs/migrations/v1_to_v2.md](docs/migrations/v1_to_v2.md).
+
 
 ---
 

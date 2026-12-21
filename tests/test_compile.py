@@ -190,7 +190,7 @@ def test_compilation_output(tmp_path):
     with open(output_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    assert data["schema_version"] == "1.1"
+    assert data["schema_version"] == "2.0"
     assert "providers" in data
     assert len(data["providers"]) > 0
     assert "regulated_fees" in data
@@ -364,7 +364,7 @@ def test_provider_merging_and_conflict_detection(tmp_path):
 
 def test_compiler_driven_multi_region_expansion():
     """Verify that multi-region BYOE plans expand into distinct regional plans with appropriate TAR and time restrictions."""
-    with open("data/tariffs_master.json", "r", encoding="utf-8") as f:
+    with open("data/tariffs_main.json", "r", encoding="utf-8") as f:
         master = json.load(f)
 
     acp_provider = next(p for p in master["providers"] if p["name"] == "ACP Electric")

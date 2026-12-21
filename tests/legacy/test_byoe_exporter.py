@@ -294,7 +294,7 @@ def _write_legacy_compile_data_dir(tmp_path):
 
 def test_compile_legacy_csv_generation(tmp_path):
     data_dir = _write_legacy_compile_data_dir(tmp_path)
-    output_json = str(tmp_path / "tariffs_master.json")
+    output_json = str(tmp_path / "tariffs_main.json")
     output_csv = str(tmp_path / "tariffs_legacy_ceme_master.csv")
 
     orig_argv = sys.argv
@@ -326,7 +326,7 @@ def test_compile_legacy_csv_generation(tmp_path):
 
 def test_compile_no_legacy_csv(tmp_path):
     data_dir = _write_legacy_compile_data_dir(tmp_path)
-    output_json = str(tmp_path / "tariffs_master.json")
+    output_json = str(tmp_path / "tariffs_main.json")
     output_csv = str(tmp_path / "tariffs_legacy_ceme_master.csv")
 
     orig_argv = sys.argv

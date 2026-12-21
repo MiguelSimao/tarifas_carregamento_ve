@@ -559,7 +559,7 @@ class Provider(BaseModel):
 
 
 class TariffDocument(BaseModel):
-    schema_version: str = "1.1"
+    schema_version: str = "2.0"
     providers: list[Provider]
     regulated_fees: list[RegulatedFees] | None = None
     vat_rates: list[VatRate] | None = None

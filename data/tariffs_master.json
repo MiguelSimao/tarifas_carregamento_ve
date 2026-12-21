@@ -9408,7 +9408,6 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
-          "end_date": "2027-01-15",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -9453,7 +9452,9 @@
                 {
                   "price": 0.12,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2027-01-15"
                 },
                 {
                   "price": 0.0812,
@@ -9641,645 +9642,23 @@
                       ]
                     }
                   ],
-                  "start_date": "2027-01-01"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "CEME",
-          "publish": true,
-          "country_code": "PT::RAA",
-          "start_date": "2026-07-01",
-          "end_date": "2027-01-15",
-          "payment_methods": [
-            "RFID_CARD",
-            "APP"
-          ],
-          "includes_vat": false,
-          "vat": 0.16,
-          "byoe": {
-            "cycle": "diario",
-            "schedule": "2H",
-            "includes_vat": false,
-            "includes_tar": false,
-            "includes_iec": false,
-            "includes_egme": false,
-            "activation_fee": 0.0,
-            "renewable_energy": true,
-            "vazio": 0.12,
-            "fora_vazio": 0.12
-          },
-          "networks": [
-            {
-              "network_id": "MOBIE",
-              "tariffs": [
-                {
-                  "price": 0.1088,
-                  "unit": "flat",
-                  "mobie_fee_type": "EGME",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.052,
-                  "unit": "flat",
-                  "mobie_fee_type": "EGME",
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01"
-                },
-                {
-                  "price": 0.12,
-                  "unit": "energy",
-                  "mobie_fee_type": "CEME"
-                },
-                {
-                  "price": 0.0812,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0157,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.1192,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0266,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0576,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0149,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0897,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0252,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "CEME",
-          "publish": true,
-          "country_code": "PT::RAM",
-          "start_date": "2026-07-01",
-          "end_date": "2027-01-15",
-          "payment_methods": [
-            "RFID_CARD",
-            "APP"
-          ],
-          "includes_vat": false,
-          "vat": 0.22,
-          "byoe": {
-            "cycle": "diario",
-            "schedule": "2H",
-            "includes_vat": false,
-            "includes_tar": false,
-            "includes_iec": false,
-            "includes_egme": false,
-            "activation_fee": 0.0,
-            "renewable_energy": true,
-            "vazio": 0.12,
-            "fora_vazio": 0.12
-          },
-          "networks": [
-            {
-              "network_id": "MOBIE",
-              "tariffs": [
-                {
-                  "price": 0.1088,
-                  "unit": "flat",
-                  "mobie_fee_type": "EGME",
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.052,
-                  "unit": "flat",
-                  "mobie_fee_type": "EGME",
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
-                  "start_date": "2026-01-01"
-                },
-                {
-                  "price": 0.12,
-                  "unit": "energy",
-                  "mobie_fee_type": "CEME"
-                },
-                {
-                  "price": 0.0812,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "09:00",
-                      "end_time": "23:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0157,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "23:00",
-                      "end_time": "09:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.1192,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "09:00",
-                      "end_time": "23:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0266,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "23:00",
-                      "end_time": "09:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2026-01-01",
-                  "end_date": "2026-12-31"
-                },
-                {
-                  "price": 0.0576,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "09:00",
-                      "end_time": "23:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0149,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "23:00",
-                      "end_time": "09:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0897,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "09:00",
-                      "end_time": "23:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0252,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "23:00",
-                      "end_time": "09:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "CEME 2027",
-          "publish": true,
-          "country_code": "PT",
-          "start_date": "2027-01-16",
-          "payment_methods": [
-            "RFID_CARD",
-            "APP"
-          ],
-          "includes_vat": false,
-          "vat": 0.23,
-          "byoe": {
-            "cycle": "diario",
-            "schedule": "2H",
-            "includes_vat": false,
-            "includes_tar": false,
-            "includes_iec": false,
-            "includes_egme": false,
-            "activation_fee": 0.0,
-            "renewable_energy": true,
-            "vazio": 0.135,
-            "fora_vazio": 0.135
-          },
-          "networks": [
-            {
-              "network_id": "MOBIE",
-              "tariffs": [
-                {
-                  "price": 0.052,
-                  "unit": "flat",
-                  "mobie_fee_type": "EGME",
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.001,
-                  "unit": "energy",
-                  "mobie_fee_type": "IEC",
                   "start_date": "2027-01-01"
                 },
                 {
                   "price": 0.135,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
-                },
-                {
-                  "price": 0.0576,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0149,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "MT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0897,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "fora_vazio",
-                      "start_time": "08:00",
-                      "end_time": "22:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
-                },
-                {
-                  "price": 0.0252,
-                  "unit": "energy",
-                  "mobie_fee_type": "TAR",
-                  "mobie_voltage_level": "BT",
-                  "time_restrictions": [
-                    {
-                      "name": "vazio",
-                      "start_time": "22:00",
-                      "end_time": "08:00",
-                      "days_of_week": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7
-                      ]
-                    }
-                  ],
-                  "start_date": "2027-01-01"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-16"
                 }
               ]
             }
           ]
         },
         {
-          "name": "CEME Ilhas 2027",
+          "name": "CEME",
           "publish": true,
           "country_code": "PT::RAA",
-          "start_date": "2027-01-16",
+          "start_date": "2026-07-01",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -10295,13 +9674,20 @@
             "includes_egme": false,
             "activation_fee": 0.0,
             "renewable_energy": true,
-            "vazio": 0.175,
-            "fora_vazio": 0.175
+            "vazio": 0.12,
+            "fora_vazio": 0.12
           },
           "networks": [
             {
               "network_id": "MOBIE",
               "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
                 {
                   "price": 0.052,
                   "unit": "flat",
@@ -10312,12 +9698,110 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
-                  "price": 0.175,
+                  "price": 0.12,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2027-01-15"
+                },
+                {
+                  "price": 0.0812,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "MT",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.0157,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "MT",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.1192,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "BT",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.0266,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "BT",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.0576,
@@ -10410,16 +9894,22 @@
                     }
                   ],
                   "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.175,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-16"
                 }
               ]
             }
           ]
         },
         {
-          "name": "CEME Ilhas 2027",
+          "name": "CEME",
           "publish": true,
           "country_code": "PT::RAM",
-          "start_date": "2027-01-16",
+          "start_date": "2026-07-01",
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -10435,13 +9925,20 @@
             "includes_egme": false,
             "activation_fee": 0.0,
             "renewable_energy": true,
-            "vazio": 0.175,
-            "fora_vazio": 0.175
+            "vazio": 0.12,
+            "fora_vazio": 0.12
           },
           "networks": [
             {
               "network_id": "MOBIE",
               "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
                 {
                   "price": 0.052,
                   "unit": "flat",
@@ -10452,12 +9949,110 @@
                   "price": 0.001,
                   "unit": "energy",
                   "mobie_fee_type": "IEC",
-                  "start_date": "2027-01-01"
+                  "start_date": "2026-01-01"
                 },
                 {
-                  "price": 0.175,
+                  "price": 0.12,
                   "unit": "energy",
-                  "mobie_fee_type": "CEME"
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2026-07-01",
+                  "end_date": "2027-01-15"
+                },
+                {
+                  "price": 0.0812,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "MT",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.0157,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "MT",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.1192,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "BT",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.0266,
+                  "unit": "energy",
+                  "mobie_fee_type": "TAR",
+                  "mobie_voltage_level": "BT",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ],
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
                 },
                 {
                   "price": 0.0576,
@@ -10550,6 +10145,12 @@
                     }
                   ],
                   "start_date": "2027-01-01"
+                },
+                {
+                  "price": 0.175,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "start_date": "2027-01-16"
                 }
               ]
             }

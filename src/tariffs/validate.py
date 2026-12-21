@@ -8,6 +8,7 @@ import yaml
 from pydantic import ValidationError
 
 from .model import TariffDocument
+from .plan_merger import inherit_lean_plans
 from .regulated_fees import (
     RegulatedFeesDocument,
     TariffSchedule,
@@ -73,9 +74,9 @@ def _cross_validate_tariff_doc(
     for prov in doc.providers:
         if not getattr(prov, "publish", True):
             continue
-        for plan in prov.plans:
-            if not getattr(plan, "publish", True):
-                continue
+        published_plans = [p for p in prov.plans if getattr(p, "publish", True)]
+        resolved_plans = inherit_lean_plans(published_plans)
+        for plan in resolved_plans:
             if plan.end_date is not None:
                 try:
                     end_dt = _parse_iso_date(plan.end_date)

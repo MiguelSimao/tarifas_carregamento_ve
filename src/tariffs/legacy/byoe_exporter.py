@@ -157,6 +157,27 @@ def _group_byoe_plans(providers: list[Provider]) -> list[GroupedByoeEntry]:
     return entries
 
 
+def _select_active_pt_plan(plans: list[Plan], ref_date: str) -> Plan:
+    """Select the plan applicable to mainland PT that is active on ``ref_date``."""
+    pt_plans = [
+        p
+        for p in plans
+        if (p.regions and "PT" in p.regions)
+        or (not p.regions and (p.country_code is None or p.country_code == "PT"))
+    ]
+    candidates = pt_plans if pt_plans else plans
+
+    active = [
+        p
+        for p in candidates
+        if (p.start_date is None or p.start_date <= ref_date)
+        and (p.end_date is None or ref_date <= p.end_date)
+    ]
+    if active:
+        return active[0]
+    return candidates[0]
+
+
 def export_byoe_to_csv(
     providers: list[Provider],
     regulated_fees: list[RegulatedFees] | None,
@@ -261,7 +282,7 @@ def export_byoe_to_csv(
 
     for entry in grouped_entries:
         prov = entry.provider
-        primary_plan = entry.plans[0]
+        primary_plan = _select_active_pt_plan(entry.plans, ref_date)
         byoe = primary_plan.byoe
         if not byoe:
             continue

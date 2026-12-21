@@ -33,45 +33,19 @@ providers:
     networks:
     - network_id: MOBIE
   
-  - name: CEME 2027
-    country_code: PT
+  - name: CEME
     regions:
     - PT
     start_date: "2027-01-16"
     byoe:
-      schedule: 2H
-      includes_egme: false
-      includes_iec: false
-      includes_tar: false
-      renewable_energy: true
-      activation_fee: 0.0
-      cycle: diario
       fora_vazio: 0.135
       vazio: 0.135
-    payment_methods:
-    - RFID_CARD
-    - APP
-    networks:
-    - network_id: MOBIE
 
-  - name: CEME Ilhas 2027
-    country_code: PT
+  - name: CEME
     regions:
     - PT::RAA
     - PT::RAM
     start_date: "2027-01-16"
     byoe:
-      schedule: 2H
-      includes_egme: false
-      includes_iec: false
-      includes_tar: false
-      renewable_energy: true
-      activation_fee: 0.0
-      cycle: diario
       fora_vazio: 0.175
       vazio: 0.175
-    payment_methods:
-    - RFID_CARD
-    - APP
-    networks:
-    - network_id: MOBIE

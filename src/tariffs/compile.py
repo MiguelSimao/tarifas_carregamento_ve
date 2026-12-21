@@ -9,6 +9,7 @@ import yaml
 from .byoe_generator import expand_byoe_plans, find_matching_vat_rate
 from .legacy.compile import DEFAULT_LEGACY_CSV_OUTPUT_PATH, compile_legacy_ceme_csv
 from .model import Plan, Provider, Source, TariffDocument
+from .plan_merger import inherit_lean_plans, merge_expanded_plans
 from .regulated_fees import (
     RegulatedFeesDocument,
     TimeRestrictionsDocument,
@@ -209,6 +210,10 @@ def main():
         if prov.publish and len(prov.plans) > 0
     ]
 
+    # Resolve lean plans (inherit omitted static metadata from the first plan with the same name)
+    for prov in master_providers:
+        prov.plans = inherit_lean_plans(prov.plans)
+
     compile_today = datetime.date.today().isoformat()
 
     # Export legacy CEME comparison CSV if requested
@@ -246,7 +251,7 @@ def main():
                     if matched_vat is not None:
                         plan.vat = matched_vat.rate
                 expanded_plans.append(plan)
-        prov.plans = expanded_plans
+        prov.plans = merge_expanded_plans(expanded_plans)
 
     # Exclude any provider that ended up with no plans after expansion
     master_providers = [prov for prov in master_providers if prov.plans]

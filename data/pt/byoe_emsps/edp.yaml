@@ -9,30 +9,6 @@ providers:
     last_checked: "2026-12-18"
     notes: "2027 tariff update communicated via email."
   plans:
-  
-  ## 2027 ##
-  - name: CEME 2027
-    country_code: PT
-    regions:
-    - PT
-    - PT::RAA
-    - PT::RAM
-    start_date: "2027-01-01"
-    byoe:
-      schedule: 1H
-      includes_egme: false
-      includes_iec: false
-      includes_tar: true
-      renewable_energy: true
-      activation_fee: 0.0
-      all_day: 0.2926
-    payment_methods:
-    - RFID_CARD
-    - APP
-    networks:
-    - network_id: MOBIE
-  
-  ## 2026 ##
   - name: CEME
     country_code: PT
     regions:
@@ -40,7 +16,7 @@ providers:
     - PT::RAA
     - PT::RAM
     start_date: "2026-07-01"
-    end_date: "2026-12-31"     
+    end_date: "2026-12-31"
     byoe:
       schedule: 1H
       includes_egme: false
@@ -54,6 +30,15 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
+  - name: CEME
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2926
   - name: CEME Bi-horário
     country_code: PT
     regions:
@@ -77,6 +62,7 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
   - name: CEME Casa
     country_code: PT
     regions:
@@ -105,6 +91,7 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
   - name: CEME Casa Bi-horário
     country_code: PT
     regions:

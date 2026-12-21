@@ -49,7 +49,7 @@ def test_byoe_exporter_calculations(tmp_path):
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             vat=0.23,
             iec=0.0010,
             egme_connection=0.1088,
@@ -196,7 +196,7 @@ def _write_legacy_compile_data_dir(tmp_path):
                 "time_restrictions": [
                     {
                         "country_code": "PT",
-                        "effective_start_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "schedules": [
                             {
                                 "cycle": "diario",
@@ -232,7 +232,7 @@ def _write_legacy_compile_data_dir(tmp_path):
                 "regulated_fees": [
                     {
                         "country_code": "PT",
-                        "effective_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "tar_variants": [
                             {
                                 "voltage_level": "BT",

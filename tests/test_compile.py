@@ -20,7 +20,7 @@ def _write_synthetic_data_dir(tmp_path):
                 "time_restrictions": [
                     {
                         "country_code": region,
-                        "effective_start_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "schedules": [
                             {
                                 "cycle": "diario",
@@ -57,7 +57,7 @@ def _write_synthetic_data_dir(tmp_path):
                 "regulated_fees": [
                     {
                         "country_code": "PT",
-                        "effective_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "tar_variants": [
                             {
                                 "voltage_level": "BT",
@@ -89,9 +89,9 @@ def _write_synthetic_data_dir(tmp_path):
         yaml.dump(
             {
                 "vat_rates": [
-                    {"country_code": "PT", "effective_date": "2026-01-01", "rate": 0.23},
-                    {"country_code": "PT::RAA", "effective_date": "2026-01-01", "rate": 0.16},
-                    {"country_code": "PT::RAM", "effective_date": "2026-01-01", "rate": 0.22},
+                    {"country_code": "PT", "start_date": "2026-01-01", "rate": 0.23},
+                    {"country_code": "PT::RAA", "start_date": "2026-01-01", "rate": 0.16},
+                    {"country_code": "PT::RAM", "start_date": "2026-01-01", "rate": 0.22},
                 ]
             }
         ),
@@ -175,6 +175,7 @@ def test_compilation_output(tmp_path):
     with open(output_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    assert data["schema_version"] == 2
     assert "providers" in data
     assert len(data["providers"]) > 0
     assert "regulated_fees" in data

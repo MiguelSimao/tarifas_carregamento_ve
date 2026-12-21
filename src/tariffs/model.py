@@ -104,6 +104,8 @@ class Tariff(BaseModel):
     tiers: list[TariffTier] | None = None
     time_restrictions: list[TimeRestriction] | None = None
     tou_period: TariffPeriod | None = None
+    start_date: str | None = None
+    end_date: str | None = None
     byoe: bool | None = Field(
         default=None,
         description="Placeholder indicator for BYOE tariff expansion",
@@ -513,6 +515,7 @@ class Provider(BaseModel):
 
 
 class TariffDocument(BaseModel):
+    schema_version: int = 2
     providers: list[Provider]
     regulated_fees: list[RegulatedFees] | None = None
     vat_rates: list[VatRate] | None = None

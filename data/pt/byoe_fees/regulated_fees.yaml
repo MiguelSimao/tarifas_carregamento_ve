@@ -4,7 +4,8 @@ regulated_fees:
 ## 2026 ##
 
 - country_code: PT
-  effective_date: "2026-01-01"
+  start_date: "2026-01-01"
+  end_date: "2026-12-31"
   tar_variants:
   - voltage_level: MT
     schedule: "3H"
@@ -45,7 +46,7 @@ regulated_fees:
 ## 2027 ##
 
 - country_code: PT
-  effective_date: "2027-01-01"
+  start_date: "2027-01-01"
   tar_variants:
   - voltage_level: MT
     schedule: "3H"

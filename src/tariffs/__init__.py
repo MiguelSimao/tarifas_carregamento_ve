@@ -40,6 +40,7 @@ from .byoe_generator import (
     expand_byoe_plan,
     expand_byoe_plans,
     find_matching_regulated_fees,
+    find_matching_regulated_fees_list,
     find_matching_vat_rate,
 )
 from .time_restrictions import (
@@ -96,6 +97,7 @@ __all__ = [
     "find_matching_cycle_schedule",
     "find_matching_cycle_schedules",
     "find_matching_regulated_fees",
+    "find_matching_regulated_fees_list",
     "find_matching_vat_rate",
     "get_portugal_dst_dates",
     "get_season_for_date",

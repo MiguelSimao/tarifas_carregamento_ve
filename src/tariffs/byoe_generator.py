@@ -43,16 +43,74 @@ def find_matching_regulated_fees(
             continue
 
         if effective_date is not None:
-            valid_fees = [rf for rf in matching_country if rf.effective_date <= effective_date]
+            valid_fees = [
+                rf
+                for rf in matching_country
+                if rf.start_date <= effective_date
+                and (rf.end_date is None or effective_date <= rf.end_date)
+            ]
             if valid_fees:
-                valid_fees.sort(key=lambda rf: rf.effective_date, reverse=True)
+                valid_fees.sort(key=lambda rf: rf.start_date, reverse=True)
                 return valid_fees[0]
 
-        # Fallback to the latest effective_date for that country
-        matching_country.sort(key=lambda rf: rf.effective_date, reverse=True)
+        # Fallback to the latest start_date for that country
+        matching_country.sort(key=lambda rf: rf.start_date, reverse=True)
         return matching_country[0]
 
     return None
+
+
+def find_matching_regulated_fees_list(
+    regulated_fees_list: list[RegulatedFees],
+    country_code: str | None = "PT",
+    reference_date: str | None = None,
+    plan_start_date: str | None = None,
+    plan_end_date: str | None = None,
+) -> list[tuple[RegulatedFees, str, str | None]]:
+    """Return applicable (RegulatedFees, start_date, end_date) periods overlapping the plan window.
+
+    When a RegulatedFees entry has no explicit end_date, its right boundary is inferred as
+    the day before the next entry's start_date (or None if it is the last entry).
+    """
+    for candidate in _candidate_country_codes(country_code):
+        matching = [rf for rf in regulated_fees_list if rf.country_code.upper() == candidate]
+        if not matching:
+            continue
+
+        # Sort chronologically to infer implicit end_date boundaries
+        matching.sort(key=lambda rf: rf.start_date)
+
+        windows: list[tuple[RegulatedFees, str, str | None]] = []
+        for idx, rf in enumerate(matching):
+            eff_start = rf.start_date
+            eff_end = rf.end_date
+            if eff_end is None and idx + 1 < len(matching):
+                next_start = datetime.date.fromisoformat(matching[idx + 1].start_date)
+                eff_end = (next_start - datetime.timedelta(days=1)).isoformat()
+            windows.append((rf, eff_start, eff_end))
+
+        # Query window: [max(plan_start_date, reference_date), plan_end_date]
+        if plan_start_date and reference_date:
+            query_start = max(plan_start_date, reference_date)
+        else:
+            query_start = plan_start_date or reference_date
+        query_end = plan_end_date
+
+        overlaps: list[tuple[RegulatedFees, str, str | None]] = []
+        for rf, eff_start, eff_end in windows:
+            if query_start is not None and eff_end is not None and eff_end < query_start:
+                continue
+            if query_end is not None and eff_start > query_end:
+                continue
+
+            overlaps.append((rf, eff_start, eff_end))
+
+        if overlaps:
+            return overlaps
+
+        return [windows[-1]]
+
+    return []
 
 
 def find_matching_vat_rate(
@@ -67,12 +125,17 @@ def find_matching_vat_rate(
             continue
 
         if effective_date is not None:
-            valid = [vr for vr in matching if vr.effective_date <= effective_date]
+            valid = [
+                vr
+                for vr in matching
+                if vr.start_date <= effective_date
+                and (vr.end_date is None or effective_date <= vr.end_date)
+            ]
             if valid:
-                valid.sort(key=lambda vr: vr.effective_date, reverse=True)
+                valid.sort(key=lambda vr: vr.start_date, reverse=True)
                 return valid[0]
 
-        matching.sort(key=lambda vr: vr.effective_date, reverse=True)
+        matching.sort(key=lambda vr: vr.start_date, reverse=True)
         return matching[0]
 
     return None
@@ -198,7 +261,7 @@ def _generate_ceme_tariffs_for_rates(
 
 def _generate_tariffs_for_restriction(
     byoe: ByoeConfig,
-    reg_fees: RegulatedFees,
+    reg_fees: RegulatedFees | list[tuple[RegulatedFees, str, str | None]],
     time_restrictions_list: list[TariffCycleSchedule] | None = None,
     reference_date: str | None = None,
     country_code: str | None = "PT",
@@ -211,6 +274,11 @@ def _generate_tariffs_for_restriction(
     cycle = byoe.cycle or TariffCycle.DIARIO
     schedule = byoe.schedule
     today_ref_date = reference_date or datetime.date.today().isoformat()
+
+    if isinstance(reg_fees, list):
+        fee_periods = reg_fees
+    else:
+        fee_periods = [(reg_fees, reg_fees.start_date, reg_fees.end_date)]
 
     def apply_energy_discount(val: float | None) -> float | None:
         if (
@@ -241,32 +309,40 @@ def _generate_tariffs_for_restriction(
         )
 
     # 2. EGME connection fee (flat) from regulated fees (if not included in BYOE plan)
-    if not byoe.includes_egme and round(reg_fees.egme_connection, 4) > 0:
-        generated_tariffs.append(
-            Tariff(
-                type=power_type,
-                min=min_power,
-                max=max_power,
-                price=round(reg_fees.egme_connection, 4),
-                unit=DimensionType.FLAT,
-                mobie_fee_type=MobieFeeType.EGME,
-            )
-        )
+    if not byoe.includes_egme:
+        for rf, rf_start, rf_end in fee_periods:
+            if round(rf.egme_connection, 4) > 0:
+                generated_tariffs.append(
+                    Tariff(
+                        type=power_type,
+                        min=min_power,
+                        max=max_power,
+                        price=round(rf.egme_connection, 4),
+                        unit=DimensionType.FLAT,
+                        mobie_fee_type=MobieFeeType.EGME,
+                        start_date=rf_start,
+                        end_date=rf_end,
+                    )
+                )
 
     # 3. IEC regulated energy tax from regulated fees (if not included in BYOE plan)
-    if not byoe.includes_iec and round(reg_fees.iec, 4) > 0:
-        generated_tariffs.append(
-            Tariff(
-                type=power_type,
-                min=min_power,
-                max=max_power,
-                price=round(reg_fees.iec, 4),
-                unit=DimensionType.ENERGY,
-                mobie_fee_type=MobieFeeType.IEC,
-            )
-        )
+    if not byoe.includes_iec:
+        for rf, rf_start, rf_end in fee_periods:
+            if round(rf.iec, 4) > 0:
+                generated_tariffs.append(
+                    Tariff(
+                        type=power_type,
+                        min=min_power,
+                        max=max_power,
+                        price=round(rf.iec, 4),
+                        unit=DimensionType.ENERGY,
+                        mobie_fee_type=MobieFeeType.IEC,
+                        start_date=rf_start,
+                        end_date=rf_end,
+                    )
+                )
 
-    # 4. CEME energy rates
+    # 4. CEME energy rates (independent of regulated fee periods)
     if byoe.rates_by_voltage:
         if voltage_level is not None:
             if voltage_level in byoe.rates_by_voltage:
@@ -321,34 +397,50 @@ def _generate_tariffs_for_restriction(
 
     # 5. TAR regulated energy fees (if not included in BYOE plan)
     if not byoe.includes_tar:
-        for variant in reg_fees.tar_variants:
-            if schedule is not None and variant.schedule is not None and variant.schedule != schedule:
-                continue
-            if byoe.cycle is not None and variant.cycle is not None and variant.cycle != byoe.cycle:
-                continue
+        for rf, rf_start, rf_end in fee_periods:
+            for variant in rf.tar_variants:
+                if schedule is not None and variant.schedule is not None and variant.schedule != schedule:
+                    continue
+                if byoe.cycle is not None and variant.cycle is not None and variant.cycle != byoe.cycle:
+                    continue
 
-            v_level = MobieVoltageLevel(variant.voltage_level)
+                v_level = MobieVoltageLevel(variant.voltage_level)
 
-            # Filter by voltage_level if specified
-            if voltage_level is not None and v_level != voltage_level:
-                continue
+                # Filter by voltage_level if specified
+                if voltage_level is not None and v_level != voltage_level:
+                    continue
 
-            for rate_item in variant.rates:
-                period = rate_item.period
-                if schedule == TariffSchedule.BIHORARIO and period == TariffPeriod.CHEIAS:
-                    period = TariffPeriod.FORA_VAZIO
+                for rate_item in variant.rates:
+                    period = rate_item.period
+                    if schedule == TariffSchedule.BIHORARIO and period == TariffPeriod.CHEIAS:
+                        period = TariffPeriod.FORA_VAZIO
 
-                restrs_list = resolve_all_time_restrictions(
-                    period=period,
-                    cycle=cycle,
-                    schedule=schedule or variant.schedule or TariffSchedule.BIHORARIO,
-                    definitions=time_restrictions_list,
-                    country_code=country_code,
-                    effective_date=today_ref_date,
-                )
+                    restrs_list = resolve_all_time_restrictions(
+                        period=period,
+                        cycle=cycle,
+                        schedule=schedule or variant.schedule or TariffSchedule.BIHORARIO,
+                        definitions=time_restrictions_list,
+                        country_code=country_code,
+                        effective_date=today_ref_date,
+                    )
 
-                if restrs_list:
-                    for restrs in restrs_list:
+                    if restrs_list:
+                        for restrs in restrs_list:
+                            generated_tariffs.append(
+                                Tariff(
+                                    type=power_type,
+                                    min=min_power,
+                                    max=max_power,
+                                    price=round(rate_item.rate, 4),
+                                    unit=DimensionType.ENERGY,
+                                    mobie_fee_type=MobieFeeType.TAR,
+                                    mobie_voltage_level=v_level,
+                                    time_restrictions=restrs,
+                                    start_date=rf_start,
+                                    end_date=rf_end,
+                                )
+                            )
+                    else:
                         generated_tariffs.append(
                             Tariff(
                                 type=power_type,
@@ -358,21 +450,10 @@ def _generate_tariffs_for_restriction(
                                 unit=DimensionType.ENERGY,
                                 mobie_fee_type=MobieFeeType.TAR,
                                 mobie_voltage_level=v_level,
-                                time_restrictions=restrs,
+                                start_date=rf_start,
+                                end_date=rf_end,
                             )
                         )
-                else:
-                    generated_tariffs.append(
-                        Tariff(
-                            type=power_type,
-                            min=min_power,
-                            max=max_power,
-                            price=round(rate_item.rate, 4),
-                            unit=DimensionType.ENERGY,
-                            mobie_fee_type=MobieFeeType.TAR,
-                            mobie_voltage_level=v_level,
-                        )
-                    )
 
     if (
         discount is not None
@@ -447,23 +528,26 @@ def _expand_single_byoe_plan(
     if not has_byoe_rates and not has_placeholders and has_existing_tariffs:
         return plan
 
-    reg_fees = find_matching_regulated_fees(
+    reg_fees_periods = find_matching_regulated_fees_list(
         regulated_fees_list,
         country_code=target_country,
-        effective_date=today_ref_date,
+        reference_date=today_ref_date,
+        plan_start_date=plan.start_date,
+        plan_end_date=plan.end_date,
     )
-    if not reg_fees:
+    if not reg_fees_periods:
         raise ValueError(
             f"No regulated fees found for country '{target_country}' "
             f"and date '{today_ref_date}' for BYOE plan '{plan.name}'"
         )
 
     # Associate regional VAT and includes_vat if not explicitly provided on the plan
+    vat_ref_date = max(plan.start_date, today_ref_date) if plan.start_date else today_ref_date
     if plan.vat is None and vat_rates_list:
         matched_vat = find_matching_vat_rate(
             vat_rates_list,
             country_code=target_country,
-            effective_date=today_ref_date,
+            effective_date=vat_ref_date,
         )
         if matched_vat is not None:
             plan.vat = matched_vat.rate
@@ -481,7 +565,7 @@ def _expand_single_byoe_plan(
                 expanded_tariffs.extend(
                     _generate_tariffs_for_restriction(
                         byoe=plan.byoe,
-                        reg_fees=reg_fees,
+                        reg_fees=reg_fees_periods,
                         time_restrictions_list=time_restrictions_list,
                         reference_date=today_ref_date,
                         country_code=target_country,
@@ -499,7 +583,7 @@ def _expand_single_byoe_plan(
             if has_byoe_rates or not network.tariffs:
                 network.tariffs = _generate_tariffs_for_restriction(
                     byoe=plan.byoe,
-                    reg_fees=reg_fees,
+                    reg_fees=reg_fees_periods,
                     time_restrictions_list=time_restrictions_list,
                     reference_date=today_ref_date,
                     country_code=target_country,

@@ -310,7 +310,7 @@ def test_regulated_fees_model():
         regulated_fees=[
             RegulatedFees(
                 country_code="PT",
-                effective_date="2025-01-01",
+                start_date="2025-01-01",
                 tar_variants=[
                     TarVariant(
                         voltage_level="BTE",
@@ -338,10 +338,10 @@ def test_vat_rates_model_and_fallback_lookup():
 
     vat_doc = VatRatesDocument(
         vat_rates=[
-            VatRate(country_code="PT", effective_date="2026-01-01", rate=0.23),
-            VatRate(country_code="PT::RAA", effective_date="2026-01-01", rate=0.16),
-            VatRate(country_code="PT::RAM", effective_date="2026-01-01", rate=0.22),
-            VatRate(country_code="PT", effective_date="2027-01-01", rate=0.21),
+            VatRate(country_code="PT", start_date="2026-01-01", end_date="2026-12-31", rate=0.23),
+            VatRate(country_code="PT::RAA", start_date="2026-01-01", rate=0.16),
+            VatRate(country_code="PT::RAM", start_date="2026-01-01", rate=0.22),
+            VatRate(country_code="PT", start_date="2027-01-01", rate=0.21),
         ]
     )
 
@@ -355,14 +355,14 @@ def test_vat_rates_model_and_fallback_lookup():
     rf_list = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             tar_variants=[],
             iec=0.001,
             egme_connection=0.1088,
         ),
         RegulatedFees(
             country_code="PT",
-            effective_date="2027-01-01",
+            start_date="2027-01-01",
             tar_variants=[],
             iec=0.001,
             egme_connection=0.0520,
@@ -374,6 +374,93 @@ def test_vat_rates_model_and_fallback_lookup():
     matched_ram_2027 = find_matching_regulated_fees(rf_list, "PT::RAM", "2027-01-01")
     assert matched_ram_2027 is not None
     assert matched_ram_2027.egme_connection == 0.0520
+
+
+def test_byoe_date_based_regulated_fee_matching():
+    """Plans only receive regulated fees that overlap their validity period."""
+    from tariffs.byoe_generator import expand_byoe_plan
+    from tariffs.regulated_fees import RegulatedFees, TariffPeriod, TarPeriodRate, TarVariant
+
+    rf_list = [
+        RegulatedFees(
+            country_code="PT",
+            start_date="2026-01-01",
+            tar_variants=[
+                TarVariant(
+                    voltage_level="BT",
+                    schedule="2H",
+                    rates=[
+                        TarPeriodRate(period=TariffPeriod.CHEIAS, rate=0.1192),
+                        TarPeriodRate(period=TariffPeriod.VAZIO, rate=0.0266),
+                    ],
+                )
+            ],
+            iec=0.0010,
+            egme_connection=0.1088,
+        ),
+        RegulatedFees(
+            country_code="PT",
+            start_date="2027-01-01",
+            tar_variants=[
+                TarVariant(
+                    voltage_level="BT",
+                    schedule="2H",
+                    rates=[
+                        TarPeriodRate(period=TariffPeriod.CHEIAS, rate=0.0897),
+                        TarPeriodRate(period=TariffPeriod.VAZIO, rate=0.0252),
+                    ],
+                )
+            ],
+            iec=0.0010,
+            egme_connection=0.0520,
+        ),
+    ]
+
+    def make_plan(start_date=None, end_date=None):
+        return Plan(
+            name="Test BYOE",
+            country_code="PT",
+            start_date=start_date,
+            end_date=end_date,
+            byoe=ByoeConfig(schedule=TariffSchedule.BIHORARIO, vazio=0.10, fora_vazio=0.15),
+            networks=[Network(network_id="MOBIE", tariffs=[])],
+        )
+
+    # 1. Plan only effective in 2027 -> NO 2026 fees
+    plan_2027 = expand_byoe_plan(make_plan(start_date="2027-01-01"), rf_list, reference_date="2026-12-21")
+    tariffs_2027 = plan_2027.networks[0].tariffs
+    egme_2027 = [t for t in tariffs_2027 if t.mobie_fee_type == MobieFeeType.EGME]
+    assert [(t.price, t.start_date, t.end_date) for t in egme_2027] == [(0.0520, "2027-01-01", None)]
+    tar_prices_2027 = {t.price for t in tariffs_2027 if t.mobie_fee_type == MobieFeeType.TAR}
+    assert tar_prices_2027 == {0.0897, 0.0252}
+
+    # 2. Plan only effective in 2026 -> NO 2027 fees
+    plan_2026 = expand_byoe_plan(
+        make_plan(start_date="2026-01-01", end_date="2026-12-31"), rf_list, reference_date="2026-12-21"
+    )
+    tariffs_2026 = plan_2026.networks[0].tariffs
+    egme_2026 = [t for t in tariffs_2026 if t.mobie_fee_type == MobieFeeType.EGME]
+    assert [(t.price, t.start_date, t.end_date) for t in egme_2026] == [(0.1088, "2026-01-01", "2026-12-31")]
+    tar_prices_2026 = {t.price for t in tariffs_2026 if t.mobie_fee_type == MobieFeeType.TAR}
+    assert tar_prices_2026 == {0.1192, 0.0266}
+
+    # 3. Open-ended plan spanning 2026 & 2027 -> BOTH fee periods, CEME emitted only once
+    plan_both = expand_byoe_plan(make_plan(), rf_list, reference_date="2026-12-21")
+    tariffs_both = plan_both.networks[0].tariffs
+    egme_both = [t for t in tariffs_both if t.mobie_fee_type == MobieFeeType.EGME]
+    assert [(t.price, t.start_date, t.end_date) for t in egme_both] == [
+        (0.1088, "2026-01-01", "2026-12-31"),
+        (0.0520, "2027-01-01", None),
+    ]
+    ceme_both = [t for t in tariffs_both if t.mobie_fee_type == MobieFeeType.CEME]
+    assert len(ceme_both) == 2
+
+    # 4. Mid-year plan keeps the regulated fee's own start/end dates (not clamped to plan dates)
+    plan_mid = expand_byoe_plan(
+        make_plan(start_date="2026-06-01", end_date="2026-10-31"), rf_list, reference_date="2026-05-01"
+    )
+    egme_mid = [t for t in plan_mid.networks[0].tariffs if t.mobie_fee_type == MobieFeeType.EGME]
+    assert [(t.price, t.start_date, t.end_date) for t in egme_mid] == [(0.1088, "2026-01-01", "2026-12-31")]
 
 
 def test_provider_app_url():
@@ -790,7 +877,7 @@ def test_byoe_plan_expansion():
     regulated_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             tar_variants=[
                 TarVariant(
                     voltage_level="MT",
@@ -1018,7 +1105,7 @@ def test_byoe_multi_placeholder_expansion():
     regulated_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             tar_variants=[
                 TarVariant(
                     voltage_level="MT",
@@ -1138,7 +1225,7 @@ def test_byoe_expansion_with_network_discount():
     regulated_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             egme_connection=0.0,
             iec=0.0,
             vat=0.23,
@@ -1275,7 +1362,7 @@ def test_byoe_expansion_with_voltage_level_split_and_includes_tar():
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             egme_connection=0.1088,
             iec=0.0010,
             vat=0.23,
@@ -1356,7 +1443,7 @@ def test_byoe_expansion_with_voltage_level_split_without_tar():
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             egme_connection=0.0,
             iec=0.0,
             vat=0.23,
@@ -1427,7 +1514,7 @@ def test_byoe_expansion_with_voltage_level_placeholder():
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             egme_connection=0.0,
             iec=0.0,
             vat=0.23,

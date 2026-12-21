@@ -318,7 +318,7 @@ def test_compiler_driven_multi_region_expansion():
         master = json.load(f)
 
     acp_provider = next(p for p in master["providers"] if p["name"] == "ACP Electric")
-    ceme_base_plans = [pl for pl in acp_provider["plans"] if pl["name"] == "CEME Base"]
+    ceme_base_plans = [pl for pl in acp_provider["plans"] if pl["name"] == "CEME Plano Base"]
 
     # Verify 3 distinct plans generated: PT, PT::RAA, PT::RAM
     regional_codes = {pl["country_code"] for pl in ceme_base_plans}

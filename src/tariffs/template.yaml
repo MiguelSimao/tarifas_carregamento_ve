@@ -119,7 +119,7 @@ providers:
         cost: 12.0
         period: "month"
         networks:
-          - network_id: "TESLA"
+          - network_id: "TSLA"
             display_name: "Tesla Supercharger"
             tariffs:
               - type: DC

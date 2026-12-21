@@ -15,9 +15,9 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2027-01-15"
     byoe:
-      start_date: "2026-07-01"
-      end_date: "2027-01-15"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -37,8 +37,8 @@ providers:
     country_code: PT
     regions:
     - PT
+    start_date: "2027-01-16"
     byoe:
-      start_date: "2027-01-16"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -59,8 +59,8 @@ providers:
     regions:
     - PT::RAA
     - PT::RAM
+    start_date: "2027-01-16"
     byoe:
-      start_date: "2027-01-16"
       schedule: 2H
       includes_egme: false
       includes_iec: false

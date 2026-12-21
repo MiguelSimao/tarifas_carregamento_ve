@@ -11,8 +11,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2024-09-01"
     byoe:
-      start_date: "2024-09-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false
@@ -30,8 +30,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2024-09-01"
     byoe:
-      start_date: "2024-09-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false

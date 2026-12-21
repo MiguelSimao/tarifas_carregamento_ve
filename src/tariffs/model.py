@@ -236,7 +236,11 @@ def _normalize_tou_rates(
 
 
 class ByoeConfig(BaseModel):
-    start_date: str | None = None
+    start_date: str | None = Field(
+        default=None,
+        deprecated=True,
+        description="Deprecated: use Plan.start_date instead",
+    )
     cycle: Literal["diario", "semanal"] | None = None
     schedule: TariffSchedule | None = Field(
         default=None,

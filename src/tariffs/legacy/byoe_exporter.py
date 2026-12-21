@@ -278,7 +278,7 @@ def export_byoe_to_csv(
             if prov.source and prov.source.last_updated
             else prov.updated_at or ""
         )
-        start_date = byoe.start_date or primary_plan.start_date or ""
+        start_date = primary_plan.start_date or byoe.start_date or ""
         end_date = primary_plan.end_date or ""
         renewable = (
             "TRUE"

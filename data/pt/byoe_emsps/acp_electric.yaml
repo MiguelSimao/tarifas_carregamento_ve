@@ -21,8 +21,8 @@ providers:
     - PT
     - "PT::RAA"
     - "PT::RAM"
+    start_date: "2026-07-01"
     byoe:
-      start_date: "2026-07-01"
       cycle: diario
       schedule: "2H"
       includes_egme: true
@@ -49,8 +49,8 @@ providers:
     - PT
     - "PT::RAA"
     - "PT::RAM"
+    start_date: "2026-07-01"
     byoe:
-      start_date: "2026-07-01"
       cycle: diario
       schedule: "2H"
       includes_egme: true

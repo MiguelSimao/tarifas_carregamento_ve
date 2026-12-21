@@ -12,6 +12,7 @@ from .regulated_fees import (
     RegulatedFeesDocument,
     TariffSchedule,
     TimeRestrictionsDocument,
+    VatRatesDocument,
 )
 
 STALE_CHECK_DAYS = 30
@@ -170,6 +171,8 @@ def _validate_file(file_path: str) -> bool:
 
         if "regulated_fees" in data:
             RegulatedFeesDocument.model_validate(data)
+        elif "vat_rates" in data:
+            VatRatesDocument.model_validate(data)
         elif "time_restrictions_definitions" in data or "time_restrictions" in data:
             TimeRestrictionsDocument.model_validate(data)
         else:

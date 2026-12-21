@@ -12,9 +12,9 @@ import os
 from dataclasses import dataclass
 from typing import Any
 
-from tariffs.byoe_generator import find_matching_regulated_fees
+from tariffs.byoe_generator import find_matching_regulated_fees, find_matching_vat_rate
 from tariffs.model import Plan, Provider
-from tariffs.regulated_fees import RegulatedFees, TariffSchedule
+from tariffs.regulated_fees import RegulatedFees, TariffSchedule, VatRate
 
 # Mapping from (provider_name, base_plan_name) to the exact community contract name
 CONTRACT_NAME_MAPPING: dict[tuple[str, str], str] = {
@@ -162,12 +162,18 @@ def export_byoe_to_csv(
     regulated_fees: list[RegulatedFees] | None,
     output_path: str,
     reference_date: str | None = None,
+    vat_rates: list[VatRate] | None = None,
 ) -> str:
     """Export published BYOE plans into a CSV following CEME Comparação Preços structure."""
     ref_date = reference_date or datetime.datetime.now(datetime.UTC).date().isoformat()
     matched_rf = (
         find_matching_regulated_fees(regulated_fees, country_code="PT", effective_date=ref_date)
         if regulated_fees
+        else None
+    )
+    matched_vat = (
+        find_matching_vat_rate(vat_rates, country_code="PT", effective_date=ref_date)
+        if vat_rates
         else None
     )
 
@@ -178,7 +184,7 @@ def export_byoe_to_csv(
         if matched_rf and matched_rf.egme_connection is not None
         else 0.1088
     )
-    vat_rate = matched_rf.vat if matched_rf and matched_rf.vat is not None else 0.23
+    vat_rate = matched_vat.rate if matched_vat is not None else 0.23
 
     # TAR rates for BT and MT (2H / 3H)
     tar_bt_cheias = 0.1192

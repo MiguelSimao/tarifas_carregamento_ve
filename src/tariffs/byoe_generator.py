@@ -19,8 +19,16 @@ from .regulated_fees import (
     TariffCycleSchedule,
     TariffPeriod,
     TariffSchedule,
+    VatRate,
 )
 from .time_restrictions import resolve_all_time_restrictions
+
+
+def _candidate_country_codes(country_code: str | None) -> list[str]:
+    """Return country code lookup candidates from most specific to parent."""
+    target = (country_code or "PT").upper()
+    parts = target.split("::")
+    return ["::".join(parts[:i]) for i in range(len(parts), 0, -1)]
 
 
 def find_matching_regulated_fees(
@@ -28,21 +36,46 @@ def find_matching_regulated_fees(
     country_code: str | None = "PT",
     effective_date: str | None = None,
 ) -> RegulatedFees | None:
-    """Find the most applicable RegulatedFees matching country code and date."""
-    target_country = (country_code or "PT").upper()
-    matching_country = [rf for rf in regulated_fees_list if rf.country_code.upper() == target_country]
-    if not matching_country:
-        return None
+    """Find the most applicable RegulatedFees matching country code (with parent fallback) and date."""
+    for candidate in _candidate_country_codes(country_code):
+        matching_country = [rf for rf in regulated_fees_list if rf.country_code.upper() == candidate]
+        if not matching_country:
+            continue
 
-    if effective_date is not None:
-        valid_fees = [rf for rf in matching_country if rf.effective_date <= effective_date]
-        if valid_fees:
-            valid_fees.sort(key=lambda rf: rf.effective_date, reverse=True)
-            return valid_fees[0]
+        if effective_date is not None:
+            valid_fees = [rf for rf in matching_country if rf.effective_date <= effective_date]
+            if valid_fees:
+                valid_fees.sort(key=lambda rf: rf.effective_date, reverse=True)
+                return valid_fees[0]
 
-    # Fallback to the latest effective_date for that country
-    matching_country.sort(key=lambda rf: rf.effective_date, reverse=True)
-    return matching_country[0]
+        # Fallback to the latest effective_date for that country
+        matching_country.sort(key=lambda rf: rf.effective_date, reverse=True)
+        return matching_country[0]
+
+    return None
+
+
+def find_matching_vat_rate(
+    vat_rates_list: list[VatRate],
+    country_code: str | None = "PT",
+    effective_date: str | None = None,
+) -> VatRate | None:
+    """Find the most applicable VatRate matching country code (with parent fallback) and date."""
+    for candidate in _candidate_country_codes(country_code):
+        matching = [vr for vr in vat_rates_list if vr.country_code.upper() == candidate]
+        if not matching:
+            continue
+
+        if effective_date is not None:
+            valid = [vr for vr in matching if vr.effective_date <= effective_date]
+            if valid:
+                valid.sort(key=lambda vr: vr.effective_date, reverse=True)
+                return valid[0]
+
+        matching.sort(key=lambda vr: vr.effective_date, reverse=True)
+        return matching[0]
+
+    return None
 
 
 def _generate_ceme_tariffs_for_rates(
@@ -388,6 +421,7 @@ def _expand_single_byoe_plan(
     time_restrictions_list: list[TariffCycleSchedule] | None = None,
     reference_date: str | None = None,
     country_code: str | None = None,
+    vat_rates_list: list[VatRate] | None = None,
 ) -> Plan:
     """Expand tariffs for a single BYOE plan for a specific country/region."""
     if not plan.is_byoe or not plan.byoe:
@@ -425,8 +459,14 @@ def _expand_single_byoe_plan(
         )
 
     # Associate regional VAT and includes_vat if not explicitly provided on the plan
-    if plan.vat is None and reg_fees.vat is not None:
-        plan.vat = reg_fees.vat
+    if plan.vat is None and vat_rates_list:
+        matched_vat = find_matching_vat_rate(
+            vat_rates_list,
+            country_code=target_country,
+            effective_date=today_ref_date,
+        )
+        if matched_vat is not None:
+            plan.vat = matched_vat.rate
     if plan.includes_vat is None and plan.byoe and plan.byoe.includes_vat is not None:
         plan.includes_vat = plan.byoe.includes_vat
 
@@ -480,9 +520,10 @@ def expand_byoe_plans(
     regulated_fees_list: list[RegulatedFees],
     time_restrictions_list: list[TariffCycleSchedule] | None = None,
     reference_date: str | None = None,
+    vat_rates_list: list[VatRate] | None = None,
 ) -> list[Plan]:
     """Expand a BYOE plan into one or more regional plans (if regions are specified)
-    by calculating network tariffs from BYOE rates, regional regulated fees, and regional time restrictions.
+    by calculating network tariffs from BYOE rates, regional regulated fees, VAT rates, and regional time restrictions.
     """
     if not plan.is_byoe or not plan.byoe:
         return [plan]
@@ -500,6 +541,7 @@ def expand_byoe_plans(
             time_restrictions_list=time_restrictions_list,
             reference_date=reference_date,
             country_code=region,
+            vat_rates_list=vat_rates_list,
         )
         expanded_plans.append(regional_plan)
 
@@ -511,6 +553,7 @@ def expand_byoe_plan(
     regulated_fees_list: list[RegulatedFees],
     time_restrictions_list: list[TariffCycleSchedule] | None = None,
     reference_date: str | None = None,
+    vat_rates_list: list[VatRate] | None = None,
 ) -> Plan:
     """Expand a single BYOE plan (or first region if multiple regions specified)."""
     return expand_byoe_plans(
@@ -518,6 +561,7 @@ def expand_byoe_plan(
         regulated_fees_list=regulated_fees_list,
         time_restrictions_list=time_restrictions_list,
         reference_date=reference_date,
+        vat_rates_list=vat_rates_list,
     )[0]
 
 

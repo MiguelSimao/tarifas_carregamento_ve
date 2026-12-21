@@ -56,7 +56,7 @@ def _write_synthetic_data_dir(tmp_path):
             {
                 "regulated_fees": [
                     {
-                        "country_code": region,
+                        "country_code": "PT",
                         "effective_date": "2026-01-01",
                         "tar_variants": [
                             {
@@ -78,9 +78,20 @@ def _write_synthetic_data_dir(tmp_path):
                         ],
                         "iec": 0.0010,
                         "egme_connection": 0.1088,
-                        "vat": 0.23,
                     }
-                    for region in ("PT", "PT::RAA", "PT::RAM")
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    (fees_dir / "vat_rates.yaml").write_text(
+        yaml.dump(
+            {
+                "vat_rates": [
+                    {"country_code": "PT", "effective_date": "2026-01-01", "rate": 0.23},
+                    {"country_code": "PT::RAA", "effective_date": "2026-01-01", "rate": 0.16},
+                    {"country_code": "PT::RAM", "effective_date": "2026-01-01", "rate": 0.22},
                 ]
             }
         ),
@@ -167,11 +178,12 @@ def test_compilation_output(tmp_path):
     assert "providers" in data
     assert len(data["providers"]) > 0
     assert "regulated_fees" in data
-    assert len(data["regulated_fees"]) >= 3
-    rf_countries = [rf["country_code"] for rf in data["regulated_fees"]]
-    assert "PT" in rf_countries
-    assert "PT::RAA" in rf_countries
-    assert "PT::RAM" in rf_countries
+    assert len(data["regulated_fees"]) == 1
+    assert data["regulated_fees"][0]["country_code"] == "PT"
+    assert "vat" not in data["regulated_fees"][0]
+    assert "vat_rates" in data
+    vat_by_country = {vr["country_code"]: vr["rate"] for vr in data["vat_rates"]}
+    assert vat_by_country == {"PT": 0.23, "PT::RAA": 0.16, "PT::RAM": 0.22}
 
     # Verify at least one BYOE plan exists and has generated tariffs with voltage levels & time restrictions
     byoe_plans = [
@@ -181,6 +193,11 @@ def test_compilation_output(tmp_path):
         if plan.get("byoe") is not None
     ]
     assert len(byoe_plans) > 0, "No BYOE plan found in compilation output"
+    assert {pl["country_code"]: pl["vat"] for pl in byoe_plans} == {
+        "PT": 0.23,
+        "PT::RAA": 0.16,
+        "PT::RAM": 0.22,
+    }
     first_byoe_tariffs = byoe_plans[0]["networks"][0]["tariffs"]
     assert len(first_byoe_tariffs) > 0
     assert any(t.get("mobie_voltage_level") in ("BT", "MT") for t in first_byoe_tariffs)
@@ -335,24 +352,24 @@ def test_compiler_driven_multi_region_expansion():
     assert pt_vazio_tar["time_restrictions"][0]["start_time"] == "22:00"
     assert pt_vazio_tar["time_restrictions"][0]["end_time"] == "08:00"
 
-    # Verify Madeira plan has RAM TAR rates, 23:00-09:00 Vazio, and 22% VAT
+    # Verify Madeira plan has mainland PT TAR rates, 23:00-09:00 Vazio, and 22% VAT
     ram_plan = next(pl for pl in ceme_base_plans if pl["country_code"] == "PT::RAM")
     assert ram_plan.get("vat") == 0.22
     assert ram_plan.get("includes_vat") is False
     ram_vazio_tar = next(
         t for t in ram_plan["networks"][0]["tariffs"]
-        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0905
+        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0266
     )
     assert ram_vazio_tar["time_restrictions"][0]["start_time"] == "23:00"
     assert ram_vazio_tar["time_restrictions"][0]["end_time"] == "09:00"
 
-    # Verify Azores plan has RAA TAR rates, 22:00-08:00 Vazio, and 16% VAT
+    # Verify Azores plan has mainland PT TAR rates, 22:00-08:00 Vazio, and 16% VAT
     raa_plan = next(pl for pl in ceme_base_plans if pl["country_code"] == "PT::RAA")
     assert raa_plan.get("vat") == 0.16
     assert raa_plan.get("includes_vat") is False
     raa_vazio_tar = next(
         t for t in raa_plan["networks"][0]["tariffs"]
-        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0905
+        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0266
     )
     assert raa_vazio_tar["time_restrictions"][0]["start_time"] == "22:00"
     assert raa_vazio_tar["time_restrictions"][0]["end_time"] == "08:00"

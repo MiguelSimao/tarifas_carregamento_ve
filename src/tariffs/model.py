@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
-from .regulated_fees import RegulatedFees, TariffPeriod, TariffSchedule, TimeRestriction
+from .regulated_fees import RegulatedFees, TariffPeriod, TariffSchedule, TimeRestriction, VatRate
 
 
 class MobieVoltageLevel(str, Enum):
@@ -515,6 +515,7 @@ class Provider(BaseModel):
 class TariffDocument(BaseModel):
     providers: list[Provider]
     regulated_fees: list[RegulatedFees] | None = None
+    vat_rates: list[VatRate] | None = None
 
 
 class Connector(BaseModel):

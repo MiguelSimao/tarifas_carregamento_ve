@@ -52,13 +52,30 @@ class RegulatedFees(BaseModel):
     tar_variants: list[TarVariant]
     iec: float  # Electricity special tax (€/kWh)
     egme_connection: float  # EGME/MobiE connection fee
-    vat: float | None = None  # VAT rate (e.g. 0.23 for 23%)
 
 
 class RegulatedFeesDocument(BaseModel):
     """Top-level document for regulated fees YAML files."""
 
     regulated_fees: list[RegulatedFees]
+
+
+class VatRate(BaseModel):
+    """A dated VAT rate for a country or region."""
+
+    country_code: str = "PT"
+    effective_date: str = Field(
+        validation_alias=AliasChoices("effective_date", "effective_start_date"),
+        description="Effective start date of this VAT rate (YYYY-MM-DD)",
+    )
+    end_date: str | None = None
+    rate: float  # VAT rate (e.g. 0.23 for 23%)
+
+
+class VatRatesDocument(BaseModel):
+    """Top-level document for VAT rates YAML files."""
+
+    vat_rates: list[VatRate]
 
 
 class TimeRestriction(BaseModel):

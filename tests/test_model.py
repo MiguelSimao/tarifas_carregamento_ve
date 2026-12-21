@@ -328,6 +328,52 @@ def test_regulated_fees_model():
     )
     assert len(doc.regulated_fees) == 1
     assert doc.regulated_fees[0].tar_variants[0].rates[0].rate == 0.01
+    assert not hasattr(doc.regulated_fees[0], "vat")
+
+
+def test_vat_rates_model_and_fallback_lookup():
+    """Test VatRate/VatRatesDocument models and parent-country fallback lookups."""
+    from tariffs.byoe_generator import find_matching_regulated_fees, find_matching_vat_rate
+    from tariffs.regulated_fees import RegulatedFees, VatRate, VatRatesDocument
+
+    vat_doc = VatRatesDocument(
+        vat_rates=[
+            VatRate(country_code="PT", effective_date="2026-01-01", rate=0.23),
+            VatRate(country_code="PT::RAA", effective_date="2026-01-01", rate=0.16),
+            VatRate(country_code="PT::RAM", effective_date="2026-01-01", rate=0.22),
+            VatRate(country_code="PT", effective_date="2027-01-01", rate=0.21),
+        ]
+    )
+
+    assert find_matching_vat_rate(vat_doc.vat_rates, "PT", "2026-06-01").rate == 0.23
+    assert find_matching_vat_rate(vat_doc.vat_rates, "PT", "2027-01-01").rate == 0.21
+    assert find_matching_vat_rate(vat_doc.vat_rates, "PT::RAA", "2026-06-01").rate == 0.16
+    assert find_matching_vat_rate(vat_doc.vat_rates, "PT::RAM", "2026-06-01").rate == 0.22
+    # Unknown subregion falls back to parent country code PT
+    assert find_matching_vat_rate(vat_doc.vat_rates, "PT::OTHER", "2026-06-01").rate == 0.23
+
+    rf_list = [
+        RegulatedFees(
+            country_code="PT",
+            effective_date="2026-01-01",
+            tar_variants=[],
+            iec=0.001,
+            egme_connection=0.1088,
+        ),
+        RegulatedFees(
+            country_code="PT",
+            effective_date="2027-01-01",
+            tar_variants=[],
+            iec=0.001,
+            egme_connection=0.0520,
+        ),
+    ]
+    matched_raa = find_matching_regulated_fees(rf_list, "PT::RAA", "2026-06-01")
+    assert matched_raa is not None
+    assert matched_raa.egme_connection == 0.1088
+    matched_ram_2027 = find_matching_regulated_fees(rf_list, "PT::RAM", "2027-01-01")
+    assert matched_ram_2027 is not None
+    assert matched_ram_2027.egme_connection == 0.0520
 
 
 def test_provider_app_url():

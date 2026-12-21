@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": "1.1",
   "providers": [
     {
       "name": "Atlante",
@@ -29650,12 +29650,22 @@
         "android": "com.prio.appelectric"
       },
       "source": {
-        "last_checked": "2026-11-27",
-        "last_updated": "2026-08-08"
+        "last_checked": "2026-12-21",
+        "last_updated": "2026-12-21"
       },
       "plans": [
         {
           "name": "CEME (kWh)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por kWh)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per kWh)"
+            }
+          ],
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-06-01",
@@ -29935,6 +29945,16 @@
         },
         {
           "name": "CEME (kWh)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por kWh)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per kWh)"
+            }
+          ],
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-06-01",
@@ -30214,6 +30234,16 @@
         },
         {
           "name": "CEME (kWh)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por kWh)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per kWh)"
+            }
+          ],
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-06-01",
@@ -30486,6 +30516,426 @@
                     }
                   ],
                   "start_date": "2027-01-01"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME (min)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por minuto)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per minute)"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2026-12-21",
+          "payment_methods": [
+            "RFID_CARD"
+          ],
+          "includes_vat": false,
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Escalões de potência definidos pela potência média observada mais próxima da sessão (pontos médios entre 3,7, 7,4, 11, 22, 50, 100 e 150 kW)."
+            },
+            {
+              "language": "en",
+              "text": "Power tiers defined by closest observed average session power (midpoints between 3.7, 7.4, 11, 22, 50, 100, and 150 kW)."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": false,
+            "includes_iec": false,
+            "includes_egme": false,
+            "renewable_energy": true
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "tariffs": [
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0092,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0175,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0267,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.0525,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1199,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2373,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3623,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "vazio"
+                },
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0086,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0163,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0249,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.049,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1119,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2215,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3381,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "fora_vazio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME (min)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por minuto)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per minute)"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAA",
+          "start_date": "2026-12-21",
+          "payment_methods": [
+            "RFID_CARD"
+          ],
+          "includes_vat": false,
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Escalões de potência definidos pela potência média observada mais próxima da sessão (pontos médios entre 3,7, 7,4, 11, 22, 50, 100 e 150 kW)."
+            },
+            {
+              "language": "en",
+              "text": "Power tiers defined by closest observed average session power (midpoints between 3.7, 7.4, 11, 22, 50, 100, and 150 kW)."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": false,
+            "includes_iec": false,
+            "includes_egme": false,
+            "renewable_energy": true
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "tariffs": [
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0092,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0175,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0267,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.0525,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1199,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2373,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3623,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "vazio"
+                },
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0086,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0163,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0249,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.049,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1119,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2215,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3381,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "fora_vazio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME (min)",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME (por minuto)"
+            },
+            {
+              "language": "en",
+              "text": "CEME (per minute)"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAM",
+          "start_date": "2026-12-21",
+          "payment_methods": [
+            "RFID_CARD"
+          ],
+          "includes_vat": false,
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Escalões de potência definidos pela potência média observada mais próxima da sessão (pontos médios entre 3,7, 7,4, 11, 22, 50, 100 e 150 kW)."
+            },
+            {
+              "language": "en",
+              "text": "Power tiers defined by closest observed average session power (midpoints between 3.7, 7.4, 11, 22, 50, 100, and 150 kW)."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": false,
+            "includes_iec": false,
+            "includes_egme": false,
+            "renewable_energy": true
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "tariffs": [
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0092,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0175,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0267,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.0525,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1199,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2373,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3623,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "vazio"
+                },
+                {
+                  "unit": "time",
+                  "mobie_fee_type": "CEME",
+                  "tiers": [
+                    {
+                      "max_power_avg": 5.55,
+                      "price": 0.0086,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 5.55,
+                      "max_power_avg": 9.2,
+                      "price": 0.0163,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 9.2,
+                      "max_power_avg": 16.5,
+                      "price": 0.0249,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 16.5,
+                      "max_power_avg": 36.0,
+                      "price": 0.049,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 36.0,
+                      "max_power_avg": 75.0,
+                      "price": 0.1119,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 75.0,
+                      "max_power_avg": 125.0,
+                      "price": 0.2215,
+                      "unit": "time"
+                    },
+                    {
+                      "min_power_avg": 125.0,
+                      "price": 0.3381,
+                      "unit": "time"
+                    }
+                  ],
+                  "tou_period": "fora_vazio"
                 }
               ]
             }

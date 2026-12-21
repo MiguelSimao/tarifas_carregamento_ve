@@ -84,6 +84,8 @@
             }
           ],
           "default": null,
+          "deprecated": true,
+          "description": "Deprecated: use Plan.start_date instead",
           "title": "Start Date"
         },
         "cycle": {
@@ -806,6 +808,7 @@
             }
           ],
           "default": null,
+          "description": "The provider's main URL",
           "title": "Url"
         },
         "app_url": {
@@ -857,7 +860,21 @@
             }
           ],
           "default": null,
+          "deprecated": true,
+          "description": "Deprecated: use Provider.source.last_updated instead",
           "title": "Updated At"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Data source metadata for this provider"
         },
         "plans": {
           "items": {
@@ -882,9 +899,9 @@
           "title": "Country Code",
           "type": "string"
         },
-        "effective_date": {
-          "description": "Effective start date of this regulation period (YYYY-MM-DD)",
-          "title": "Effective Date",
+        "start_date": {
+          "description": "Start date of this regulation period (YYYY-MM-DD)",
+          "title": "Start Date",
           "type": "string"
         },
         "end_date": {
@@ -897,6 +914,7 @@
             }
           ],
           "default": null,
+          "description": "Optional end date of this regulation period (YYYY-MM-DD)",
           "title": "End Date"
         },
         "tar_variants": {
@@ -913,27 +931,76 @@
         "egme_connection": {
           "title": "Egme Connection",
           "type": "number"
-        },
-        "vat": {
+        }
+      },
+      "required": [
+        "start_date",
+        "tar_variants",
+        "iec",
+        "egme_connection"
+      ],
+      "title": "RegulatedFees",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "urls": {
           "anyOf": [
             {
-              "type": "number"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "title": "Vat"
+          "description": "Direct links to the information source (not necessarily the provider URL)",
+          "title": "Urls"
+        },
+        "last_checked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last time the source was checked for changes",
+          "title": "Last Checked"
+        },
+        "last_updated": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last time changes from the source were implemented",
+          "title": "Last Updated"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "General purpose notes about the source",
+          "title": "Notes"
         }
       },
-      "required": [
-        "effective_date",
-        "tar_variants",
-        "iec",
-        "egme_connection"
-      ],
-      "title": "RegulatedFees",
+      "title": "Source",
       "type": "object"
     },
     "TarPeriodRate": {
@@ -1079,6 +1146,45 @@
           "default": null,
           "title": "Max"
         },
+        "min_power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum observed/average session power in kW",
+          "title": "Min Power Avg"
+        },
+        "max_power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum observed/average session power in kW",
+          "title": "Max Power Avg"
+        },
+        "power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reference observed/average session power in kW (for nearest-power matching)",
+          "title": "Power Avg"
+        },
         "start_after": {
           "anyOf": [
             {
@@ -1132,6 +1238,30 @@
             }
           ],
           "default": null
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Date"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Date"
         },
         "byoe": {
           "anyOf": [
@@ -1202,6 +1332,45 @@
           ],
           "default": null,
           "title": "Max"
+        },
+        "min_power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum observed/average session power in kW",
+          "title": "Min Power Avg"
+        },
+        "max_power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum observed/average session power in kW",
+          "title": "Max Power Avg"
+        },
+        "power_avg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reference observed/average session power in kW (for nearest-power matching)",
+          "title": "Power Avg"
         },
         "price": {
           "title": "Price",
@@ -1294,9 +1463,52 @@
       },
       "title": "TimeRestriction",
       "type": "object"
+    },
+    "VatRate": {
+      "description": "A dated VAT rate for a country or region.",
+      "properties": {
+        "country_code": {
+          "default": "PT",
+          "title": "Country Code",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "Start date of this VAT rate (YYYY-MM-DD)",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional end date of this VAT rate (YYYY-MM-DD)",
+          "title": "End Date"
+        },
+        "rate": {
+          "title": "Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_date",
+        "rate"
+      ],
+      "title": "VatRate",
+      "type": "object"
     }
   },
   "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
     "providers": {
       "items": {
         "$ref": "#/$defs/Provider"
@@ -1318,6 +1530,21 @@
       ],
       "default": null,
       "title": "Regulated Fees"
+    },
+    "vat_rates": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/VatRate"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vat Rates"
     }
   },
   "required": [

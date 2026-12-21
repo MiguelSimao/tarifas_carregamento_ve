@@ -508,8 +508,8 @@ def export_byoe_to_csv(
             "sort_col_str": sort_col_str,
         })
 
-    # Sort data rows by sorting_val ascending, secondary by contract name
-    data_rows.sort(key=lambda r: (r["sorting_val"], r["contract_name"]))
+    # Sort output rows by plan/contract name (case-insensitive)
+    data_rows.sort(key=lambda r: (r["contract_name"].casefold(), r["contract_name"]))
 
     # Output directory
     output_dir = os.path.dirname(os.path.abspath(output_path))

@@ -250,6 +250,60 @@ def test_tariff_cannot_have_price_and_tiers():
         )
 
 
+def test_tariff_with_power_avg_bounds():
+    """Tariff and TariffTier accept min_power_avg / max_power_avg."""
+    t = Tariff(type="DC", min_power_avg=50.0, max_power_avg=150.0, price=0.55)
+    assert t.min_power_avg == 50.0
+    assert t.max_power_avg == 150.0
+    assert t.min is None
+    assert t.max is None
+
+    t_tiered = Tariff(
+        type="DC",
+        unit="energy",
+        tiers=[
+            TariffTier(max_power_avg=50.0, price=0.45),
+            TariffTier(min_power_avg=50.0, price=0.60),
+        ],
+    )
+    assert t_tiered.tiers is not None
+    assert t_tiered.tiers[0].max_power_avg == 50.0
+    assert t_tiered.tiers[1].min_power_avg == 50.0
+
+
+def test_tariff_power_bounds_mutually_exclusive():
+    """Ensure min/max and min_power_avg/max_power_avg cannot be mixed."""
+    with pytest.raises(
+        ValidationError,
+        match='Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff tier',
+    ):
+        TariffTier(min=50.0, max_power_avg=150.0, price=0.50)
+
+    with pytest.raises(
+        ValidationError,
+        match='Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff',
+    ):
+        Tariff(max=50.0, min_power_avg=22.0, price=0.50)
+
+    with pytest.raises(
+        ValidationError,
+        match='Cannot mix "min"/"max" and "min_power_avg"/"max_power_avg" between a tariff and its tiers',
+    ):
+        Tariff(
+            min=0.0,
+            tiers=[TariffTier(max_power_avg=50.0, price=0.45)],
+        )
+
+    with pytest.raises(
+        ValidationError,
+        match='Cannot mix "min"/"max" and "min_power_avg"/"max_power_avg" between a tariff and its tiers',
+    ):
+        Tariff(
+            min_power_avg=0.0,
+            tiers=[TariffTier(max=50.0, price=0.45)],
+        )
+
+
 def test_byoe_provider_and_plan_fields():
     """Test BYOE plan fields validation."""
     from tariffs.model import ByoeConfig, TariffPeriod

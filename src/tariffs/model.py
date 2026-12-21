@@ -5,7 +5,13 @@ from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
-from .regulated_fees import RegulatedFees, TariffPeriod, TariffSchedule, TimeRestriction, VatRate
+from .regulated_fees import (
+    RegulatedFees,
+    TariffPeriod,
+    TariffSchedule,
+    TimeRestriction,
+    VatRate,
+)
 
 
 class MobieVoltageLevel(str, Enum):
@@ -81,12 +87,30 @@ class DisplayText(BaseModel):
 class TariffTier(BaseModel):
     min: float | None = None
     max: float | None = None
+    min_power_avg: float | None = Field(
+        default=None,
+        description="Minimum observed/average session power in kW",
+    )
+    max_power_avg: float | None = Field(
+        default=None,
+        description="Maximum observed/average session power in kW",
+    )
     price: float
     unit: DimensionType | None = None
     start_after: float | None = Field(
         default=None,
         description="Threshold offset / grace period in minutes before the fee applies",
     )
+
+    @model_validator(mode="after")
+    def validate_power_bounds(self) -> "TariffTier":
+        has_nominal = self.min is not None or self.max is not None
+        has_avg = self.min_power_avg is not None or self.max_power_avg is not None
+        if has_nominal and has_avg:
+            raise ValueError(
+                'Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff tier'
+            )
+        return self
 
 
 class Tariff(BaseModel):
@@ -97,6 +121,14 @@ class Tariff(BaseModel):
     mobie_voltage_level: MobieVoltageLevel | None = None
     min: float | None = None
     max: float | None = None
+    min_power_avg: float | None = Field(
+        default=None,
+        description="Minimum observed/average session power in kW",
+    )
+    max_power_avg: float | None = Field(
+        default=None,
+        description="Maximum observed/average session power in kW",
+    )
     start_after: float | None = Field(
         default=None,
         description="Threshold offset / grace period in minutes before the fee applies",
@@ -129,8 +161,23 @@ class Tariff(BaseModel):
         if self.price is not None and self.tiers is not None:
             raise ValueError('Cannot specify both "price" and "tiers" in a tariff')
 
+        has_nominal = self.min is not None or self.max is not None
+        has_avg = self.min_power_avg is not None or self.max_power_avg is not None
+        if has_nominal and has_avg:
+            raise ValueError(
+                'Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff'
+            )
+
         if self.tiers:
             for tier in self.tiers:
+                tier_has_nominal = tier.min is not None or tier.max is not None
+                tier_has_avg = (
+                    tier.min_power_avg is not None or tier.max_power_avg is not None
+                )
+                if (has_nominal and tier_has_avg) or (has_avg and tier_has_nominal):
+                    raise ValueError(
+                        'Cannot mix "min"/"max" and "min_power_avg"/"max_power_avg" between a tariff and its tiers'
+                    )
                 if tier.unit is None:
                     tier.unit = self.unit
                 if tier.start_after is None and self.start_after is not None:
@@ -460,10 +507,7 @@ class Provider(BaseModel):
         default=True,
         description="Whether this provider should be published and included in compilation",
     )
-    url: str | None = Field(
-        default=None,
-        description="The provider's main URL"
-    )
+    url: str | None = Field(default=None, description="The provider's main URL")
     app_url: AppUrl | None = Field(
         default=None,
         validation_alias=AliasChoices("app_url", "app_urls"),
@@ -515,7 +559,7 @@ class Provider(BaseModel):
 
 
 class TariffDocument(BaseModel):
-    schema_version: int = 2
+    schema_version: str = "1.1"
     providers: list[Provider]
     regulated_fees: list[RegulatedFees] | None = None
     vat_rates: list[VatRate] | None = None

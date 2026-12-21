@@ -5,10 +5,15 @@ providers:
 
   source:
     url: https://www.prio.pt/pt/mobilidade-eletrica/informacao-faturacao-uve_427.html
-    last_updated: "2026-08-08"
-    last_checked: "2026-11-27"
+    last_updated: "2026-12-21"
+    last_checked: "2026-12-21"
   plans:
   - name: CEME (kWh)
+    display_name:
+      - language: pt
+        text: CEME (por kWh)
+      - language: en  
+        text: CEME (per kWh)
     country_code: PT
     regions:
     - PT
@@ -29,3 +34,80 @@ providers:
     - RFID_CARD
     networks:
     - network_id: MOBIE
+  - name: CEME (min)
+    display_name:
+      - language: pt
+        text: CEME (por minuto)
+      - language: en
+        text: CEME (per minute)
+    country_code: PT
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2026-12-21"
+    includes_vat: false
+    notes:
+      - language: pt
+        text: Escalões de potência definidos pela potência média observada mais próxima da sessão (pontos médios entre 3,7, 7,4, 11, 22, 50, 100 e 150 kW).
+      - language: en
+        text: Power tiers defined by closest observed average session power (midpoints between 3.7, 7.4, 11, 22, 50, 100, and 150 kW).
+    byoe:
+      schedule: 2H
+      cycle: diario
+      includes_vat: false
+      includes_egme: false
+      includes_iec: false
+      includes_tar: false
+      renewable_energy: true
+    payment_methods:
+    - RFID_CARD
+    networks:
+    - network_id: MOBIE
+      tariffs:
+      - unit: time
+        mobie_fee_type: CEME
+        tou_period: vazio
+        tiers:
+        - max_power_avg: 5.55 # 3.7 kW
+          price: 0.0092
+        - min_power_avg: 5.55 # 7.4 kW
+          max_power_avg: 9.2
+          price: 0.0175
+        - min_power_avg: 9.2 # 11.0 kW
+          max_power_avg: 16.5
+          price: 0.0267
+        - min_power_avg: 16.5 # 22.0 kW
+          max_power_avg: 36.0
+          price: 0.0525
+        - min_power_avg: 36.0 # 50.0 kW
+          max_power_avg: 75.0
+          price: 0.1199
+        - min_power_avg: 75.0 # 100.0 kW
+          max_power_avg: 125.0
+          price: 0.2373
+        - min_power_avg: 125.0 # 150.0 kW
+          price: 0.3623
+      - unit: time
+        mobie_fee_type: CEME
+        tou_period: fora_vazio
+        tiers:
+        - max_power_avg: 5.55 # 3.7 kW
+          price: 0.0086
+        - min_power_avg: 5.55 # 7.4 kW
+          max_power_avg: 9.2
+          price: 0.0163
+        - min_power_avg: 9.2 # 11.0 kW
+          max_power_avg: 16.5
+          price: 0.0249
+        - min_power_avg: 16.5 # 22.0 kW
+          max_power_avg: 36.0
+          price: 0.0490
+        - min_power_avg: 36.0 # 50.0 kW
+          max_power_avg: 75.0
+          price: 0.1119
+        - min_power_avg: 75.0 # 100.0 kW
+          max_power_avg: 125.0
+          price: 0.2215
+        - min_power_avg: 125.0 # 150.0 kW
+          price: 0.3381

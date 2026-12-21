@@ -13,3 +13,45 @@ providers:
       tariffs:
       - type: DC
         price: 0.59
+
+  - name: Easy
+    country_code: PT
+    cost: 1.99
+    months: 1
+    payment_methods:
+      - APP
+    notes:
+      - language: pt
+        text: "14% de desconto em cada carregamento (base 0,59 €/kWh) e 3% de cashback em Saldo Zunder."
+      - language: en
+        text: "14% discount on each charge (base 0.59 €/kWh) and 3% cashback in Zunder Balance."
+    networks:
+    - network_id: ZUN
+      discount:
+        percentage: 0.03
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+      - type: DC
+        price: 0.51
+
+  - name: Pro
+    country_code: PT
+    cost: 11.99
+    months: 1
+    payment_methods:
+      - APP
+    notes:
+      - language: pt
+        text: "29% de desconto em cada carregamento (base 0,59 €/kWh) e 5% de cashback em Saldo Zunder."
+      - language: en
+        text: "29% discount on each charge (base 0.59 €/kWh) and 5% cashback in Zunder Balance."
+    networks:
+    - network_id: ZUN
+      discount:
+        percentage: 0.05
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+      - type: DC
+        price: 0.42

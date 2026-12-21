@@ -6,8 +6,8 @@ providers:
 
   source:
     url: https://www.enable-mobility.com/
-    last_updated: "2026-08-08"
-    last_checked: "2026-11-27"
+    last_updated: "2026-12-17"
+    last_checked: "2026-12-17"
   plans:
   - name: CEME
     country_code: PT
@@ -17,6 +17,7 @@ providers:
     - PT::RAM
     byoe:
       start_date: "2026-07-01"
+      end_date: "2027-01-15"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -26,6 +27,49 @@ providers:
       cycle: diario
       fora_vazio: 0.12
       vazio: 0.12
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+  
+  - name: CEME 2027
+    country_code: PT
+    regions:
+    - PT
+    byoe:
+      start_date: "2027-01-16"
+      schedule: 2H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: false
+      renewable_energy: true
+      activation_fee: 0.0
+      cycle: diario
+      fora_vazio: 0.135
+      vazio: 0.135
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+
+  - name: CEME Ilhas 2027
+    country_code: PT
+    regions:
+    - PT::RAA
+    - PT::RAM
+    byoe:
+      start_date: "2027-01-16"
+      schedule: 2H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: false
+      renewable_energy: true
+      activation_fee: 0.0
+      cycle: diario
+      fora_vazio: 0.175
+      vazio: 0.175
     payment_methods:
     - RFID_CARD
     - APP

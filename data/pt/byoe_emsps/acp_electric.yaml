@@ -9,12 +9,13 @@ providers:
     last_checked: "2026-11-27"
 
   plans:
-  - name: "CEME Base"
+  - name: "CEME Plano Base"    
     display_name:
     - language: pt
-      text: "ACP Electric CEME"
+      text: "CEME Plano Base"
     - language: en
-      text: "ACP Electric BYOE"
+      text: "CEME Base Plan"
+
     country_code: PT
     regions:
     - PT
@@ -40,9 +41,9 @@ providers:
   - name: "CEME Sócio"
     display_name:
     - language: pt
-      text: "ACP Electric CEME Sócio"
+      text: "CEME Sócio ACP"
     - language: en
-      text: "ACP Electric BYOE Member"
+      text: "CEME ACP Member"
     country_code: PT
     regions:
     - PT

@@ -1,10 +1,10 @@
 providers:
 - name: Helexia
   country_code: PT
-  payment_methods:
-    - ADHOC_BANK_CARD
   plans:
   - name: AD-HOC
+    payment_methods:
+    - ADHOC_BANK_CARD
     networks:
     - network_id: HELX
       tariffs:

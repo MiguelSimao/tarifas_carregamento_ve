@@ -3,6 +3,11 @@ providers:
   app_id:
     android: com.enablemobility.mobile.myenable
 
+  source:
+    last_checked: "2026-12-17"
+    last_updated: "2026-12-17"
+    notes: "2027 tariff update communicated via email."
+
   plans:
   - name: AD-HOC
     country_code: PT
@@ -35,3 +40,22 @@ providers:
         - min: 200
           price: 0.2
           start_after: 60
+
+  - name: Enable Tudo Incluído
+    display_name:
+    - language: pt
+      text: Enable Tudo Incluído
+    - language: en
+      text: Enable All Included
+    start_date: "2027-01-16"
+    country_code: PT
+    payment_methods:
+    - APP
+    - RFID_CARD
+
+    networks:
+    - network_id: ENBL
+      tariffs:
+      - type: DC
+        price: 0.53
+

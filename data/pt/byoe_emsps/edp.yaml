@@ -5,8 +5,9 @@ providers:
     android: wit.edp.edpmobile
   source:
     url: https://www.edp.pt/particulares/servicos/mobilidade-eletrica/carregar-fora-de-casa/
-    last_updated: "2026-08-08"
-    last_checked: "2026-11-27"
+    last_updated: "2026-12-18"
+    last_checked: "2026-12-18"
+    notes: "2027 tariff update communicated via email."
   plans:
   - name: CEME
     country_code: PT
@@ -14,8 +15,9 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false
@@ -28,14 +30,24 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
+  - name: CEME
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2926
   - name: CEME Bi-horário
     country_code: PT
     regions:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"      
     byoe:
-      start_date: "2026-07-01"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -50,14 +62,29 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
+  - name: CEME Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.3089
+      vazio: 0.2106
+
   - name: CEME Casa
     country_code: PT
     regions:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
+    excluded_periods:
+    - start_date: "2026-12-21"
+      end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false
@@ -77,14 +104,64 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+
+  - name: CEME Casa
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2341
+
+  - name: CEME Casa Promo
+    display_name:
+    - language: pt
+      text: CEME Casa
+    - language: en
+      text: CEME Casa
+    country_code: PT
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2026-12-21"
+    end_date: "2026-12-31"
+    byoe:
+      schedule: 1H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: true
+      renewable_energy: true
+      activation_fee: 0.0
+      all_day: 0.2142
+    contract_conditions:
+    - ENERGY_AT_HOME
+    notes:
+    - language: pt
+      text: Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional.
+    - language: en
+      text: Home Customer (-20%). Excludes EDPC during the EDP Home Promo period.
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
+      - EDPC
+
   - name: CEME Casa Bi-horário
     country_code: PT
     regions:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
+    excluded_periods:
+    - start_date: "2026-12-21"
+      end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -106,7 +183,53 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
-      excluded_cpos: 
+
+  - name: CEME Casa Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.2471
+      vazio: 0.1685
+
+  - name: CEME Casa Bi-horário Promo
+    display_name:
+    - language: pt
+      text: CEME Casa Bi-horário
+    - language: en
+      text: CEME Casa Bi-horário
+    country_code: PT
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2026-12-21"
+    end_date: "2026-12-31"
+    byoe:
+      schedule: 2H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: true
+      renewable_energy: true
+      activation_fee: 0.0
+      cycle: diario
+      fora_vazio: 0.2261
+      vazio: 0.1542
+    contract_conditions:
+    - ENERGY_AT_HOME
+    notes:
+    - language: pt
+      text: Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional.
+    - language: en
+      text: Home Customer (-20%). Excludes EDPC during the EDP Home Promo period.
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
       - EDPC
 
   - name: CEME Casa + UVE
@@ -117,8 +240,9 @@ providers:
     - PT::RAM
     cost: 25.00
     months: 12
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false
@@ -142,6 +266,15 @@ providers:
       excluded_cpos: 
       - EDPC
 
+  - name: CEME Casa + UVE
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2048
+
   - name: CEME Casa + UVE Bi-horário
     country_code: PT
     regions:
@@ -150,8 +283,9 @@ providers:
     - PT::RAM
     cost: 25.00
     months: 12
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -177,6 +311,16 @@ providers:
       excluded_cpos: 
       - EDPC
 
+  - name: CEME Casa + UVE Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.2162
+      vazio: 0.1474
+
   - name: CEME UVE
     country_code: PT
     regions:
@@ -185,8 +329,9 @@ providers:
     - PT::RAM
     cost: 25.00
     months: 12
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 1H
       includes_egme: false
       includes_iec: false
@@ -209,6 +354,15 @@ providers:
       excluded_cpos: 
       - EDPC
 
+  - name: CEME UVE
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      all_day: 0.2633
+
   - name: CEME UVE Bi-horário
     country_code: PT
     regions:
@@ -217,8 +371,9 @@ providers:
     - PT::RAM
     cost: 25.00
     months: 12
+    start_date: "2026-07-01"
+    end_date: "2026-12-31"
     byoe:
-      start_date: "2026-07-01"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -242,3 +397,13 @@ providers:
     - network_id: MOBIE
       excluded_cpos: 
       - EDPC
+
+  - name: CEME UVE Bi-horário
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-01"
+    byoe:
+      fora_vazio: 0.278
+      vazio: 0.1895

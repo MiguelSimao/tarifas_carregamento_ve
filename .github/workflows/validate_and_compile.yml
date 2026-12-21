@@ -37,10 +37,10 @@ jobs:
         run: uv run tariffs-generate-schema -o data/tariffs_schema.json
 
       - name: Compile Master JSON Dataset
-        run: uv run tariffs-compile -i data -o data/tariffs_master.json
+        run: uv run tariffs-compile -i data -o data/tariffs_main.json
 
       - name: Upload Master Compiled JSON Dataset Artifact
         uses: actions/upload-artifact@v4
         with:
           name: master-tariffs-dataset
-          path: data/tariffs_master.json
+          path: data/tariffs_main.json

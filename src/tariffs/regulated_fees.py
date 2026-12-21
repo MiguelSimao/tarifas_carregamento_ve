@@ -44,21 +44,42 @@ class RegulatedFees(BaseModel):
     """A dated set of regulated fees."""
 
     country_code: str = "PT"
-    effective_date: str = Field(
-        validation_alias=AliasChoices("effective_date", "effective_start_date"),
-        description="Effective start date of this regulation period (YYYY-MM-DD)",
+    start_date: str = Field(
+        description="Start date of this regulation period (YYYY-MM-DD)",
     )
-    end_date: str | None = None
+    end_date: str | None = Field(
+        default=None,
+        description="Optional end date of this regulation period (YYYY-MM-DD)",
+    )
     tar_variants: list[TarVariant]
     iec: float  # Electricity special tax (€/kWh)
     egme_connection: float  # EGME/MobiE connection fee
-    vat: float | None = None  # VAT rate (e.g. 0.23 for 23%)
 
 
 class RegulatedFeesDocument(BaseModel):
     """Top-level document for regulated fees YAML files."""
 
     regulated_fees: list[RegulatedFees]
+
+
+class VatRate(BaseModel):
+    """A dated VAT rate for a country or region."""
+
+    country_code: str = "PT"
+    start_date: str = Field(
+        description="Start date of this VAT rate (YYYY-MM-DD)",
+    )
+    end_date: str | None = Field(
+        default=None,
+        description="Optional end date of this VAT rate (YYYY-MM-DD)",
+    )
+    rate: float  # VAT rate (e.g. 0.23 for 23%)
+
+
+class VatRatesDocument(BaseModel):
+    """Top-level document for VAT rates YAML files."""
+
+    vat_rates: list[VatRate]
 
 
 class TimeRestriction(BaseModel):
@@ -98,13 +119,12 @@ class RegulationTimeRestrictions(BaseModel):
     """A set of time-of-use restriction schedules for a country/region and regulation period."""
 
     country_code: str = "PT"
-    effective_start_date: str = Field(
-        validation_alias=AliasChoices("effective_start_date", "effective_date", "start_date"),
-        description="Effective start date of this regulation period (YYYY-MM-DD)",
+    start_date: str = Field(
+        description="Start date of this regulation period (YYYY-MM-DD)",
     )
     end_date: str | None = Field(
         default=None,
-        description="End date of this regulation period (YYYY-MM-DD)",
+        description="Optional end date of this regulation period (YYYY-MM-DD)",
     )
     schedules: list[TariffCycleSchedule]
 
@@ -114,7 +134,7 @@ class RegulationTimeRestrictions(BaseModel):
             if not s.country_code or s.country_code == "PT":
                 s.country_code = self.country_code
             if not s.effective_start_date:
-                s.effective_start_date = self.effective_start_date
+                s.effective_start_date = self.start_date
         return self
 
 

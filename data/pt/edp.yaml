@@ -21,4 +21,23 @@ providers:
         price: 0.47
       - type: DC
         price: 0.47
+
+  - name: EDP-Home Flat Promo
+    display_name:
+    - language: "pt"
+      text: "EDP Casa Promocional"
+    - language: "en"
+      text: "EDP Home Promo"
+    country_code: PT
+    start_date: "2026-12-21"
+    end_date: "2026-12-31"
+    payment_methods:
+      - APP
+    networks:
+    - network_id: EDPC
+      tariffs:
+      - type: AC
+        price: 0.49
+      - type: DC
+        price: 0.49
   

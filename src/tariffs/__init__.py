@@ -33,11 +33,15 @@ from .regulated_fees import (
     TarVariant,
     TimeRestriction,
     TimeRestrictionsDocument,
+    VatRate,
+    VatRatesDocument,
 )
 from .byoe_generator import (
     expand_byoe_plan,
     expand_byoe_plans,
     find_matching_regulated_fees,
+    find_matching_regulated_fees_list,
+    find_matching_vat_rate,
 )
 from .time_restrictions import (
     calculate_restriction_duration_hours,
@@ -83,6 +87,8 @@ __all__ = [
     "TariffTier",
     "TimeRestriction",
     "TimeRestrictionsDocument",
+    "VatRate",
+    "VatRatesDocument",
     "calculate_restriction_duration_hours",
     "calculate_total_weekly_hours",
     "expand_byoe_plan",
@@ -91,6 +97,8 @@ __all__ = [
     "find_matching_cycle_schedule",
     "find_matching_cycle_schedules",
     "find_matching_regulated_fees",
+    "find_matching_regulated_fees_list",
+    "find_matching_vat_rate",
     "get_portugal_dst_dates",
     "get_season_for_date",
     "get_upcoming_season",

@@ -6,13 +6,18 @@ import sys
 
 import yaml
 
-from .byoe_generator import expand_byoe_plans, find_matching_regulated_fees
+from .byoe_generator import expand_byoe_plans, find_matching_vat_rate
 from .legacy.compile import DEFAULT_LEGACY_CSV_OUTPUT_PATH, compile_legacy_ceme_csv
 from .model import Plan, Provider, Source, TariffDocument
-from .regulated_fees import RegulatedFeesDocument, TimeRestrictionsDocument
+from .plan_merger import inherit_lean_plans, merge_expanded_plans
+from .regulated_fees import (
+    RegulatedFeesDocument,
+    TimeRestrictionsDocument,
+    VatRatesDocument,
+)
 from .validate import _cross_validate_tariff_doc
 
-DEFAULT_OUTPUT_PATH = os.path.join("data", "tariffs_master.json")
+DEFAULT_OUTPUT_PATH = os.path.join("data", "tariffs_main.json")
 
 
 def main():
@@ -65,6 +70,7 @@ def main():
 
     raw_providers = []
     master_regulated_fees = []
+    master_vat_rates = []
     master_time_restrictions = []
     errors = False
 
@@ -79,6 +85,9 @@ def main():
             if "regulated_fees" in data:
                 fees_doc = RegulatedFeesDocument.model_validate(data)
                 master_regulated_fees.extend(fees_doc.regulated_fees)
+            elif "vat_rates" in data:
+                vat_doc = VatRatesDocument.model_validate(data)
+                master_vat_rates.extend(vat_doc.vat_rates)
             elif "time_restrictions_definitions" in data or "time_restrictions" in data:
                 tr_doc = TimeRestrictionsDocument.model_validate(data)
                 master_time_restrictions.extend(tr_doc.time_restrictions_definitions)
@@ -201,6 +210,10 @@ def main():
         if prov.publish and len(prov.plans) > 0
     ]
 
+    # Resolve lean plans (inherit omitted static metadata from the first plan with the same name)
+    for prov in master_providers:
+        prov.plans = inherit_lean_plans(prov.plans)
+
     compile_today = datetime.date.today().isoformat()
 
     # Export legacy CEME comparison CSV if requested
@@ -210,9 +223,10 @@ def main():
             regulated_fees=master_regulated_fees if master_regulated_fees else None,
             output_path=args.legacy_csv_output,
             reference_date=compile_today,
+            vat_rates=master_vat_rates if master_vat_rates else None,
         )
 
-    # Expand BYOE plans using master regulated fees and time restrictions
+    # Expand BYOE plans using master regulated fees, VAT rates, and time restrictions
     for prov in master_providers:
         expanded_plans: list[Plan] = []
         for plan in prov.plans:
@@ -224,19 +238,20 @@ def main():
                     master_regulated_fees,
                     time_restrictions_list=master_time_restrictions if master_time_restrictions else None,
                     reference_date=compile_today,
+                    vat_rates_list=master_vat_rates if master_vat_rates else None,
                 )
                 expanded_plans.extend(regional_plans)
             else:
-                if plan.vat is None and master_regulated_fees and plan.country_code:
-                    rf = find_matching_regulated_fees(
-                        master_regulated_fees,
+                if plan.vat is None and master_vat_rates and plan.country_code:
+                    matched_vat = find_matching_vat_rate(
+                        master_vat_rates,
                         country_code=plan.country_code,
                         effective_date=compile_today,
                     )
-                    if rf and rf.vat is not None:
-                        plan.vat = rf.vat
+                    if matched_vat is not None:
+                        plan.vat = matched_vat.rate
                 expanded_plans.append(plan)
-        prov.plans = expanded_plans
+        prov.plans = merge_expanded_plans(expanded_plans)
 
     # Exclude any provider that ended up with no plans after expansion
     master_providers = [prov for prov in master_providers if prov.plans]
@@ -256,6 +271,7 @@ def main():
     master_doc = TariffDocument(
         providers=master_providers,
         regulated_fees=master_regulated_fees if master_regulated_fees else None,
+        vat_rates=master_vat_rates if master_vat_rates else None,
     )
 
     # Ensure output directory exists

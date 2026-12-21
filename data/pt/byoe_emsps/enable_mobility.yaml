@@ -6,8 +6,8 @@ providers:
 
   source:
     url: https://www.enable-mobility.com/
-    last_updated: "2026-08-08"
-    last_checked: "2026-11-27"
+    last_updated: "2026-12-17"
+    last_checked: "2026-12-17"
   plans:
   - name: CEME
     country_code: PT
@@ -15,8 +15,9 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-07-01"
+    end_date: "2027-01-15"
     byoe:
-      start_date: "2026-07-01"
       schedule: 2H
       includes_egme: false
       includes_iec: false
@@ -31,3 +32,24 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
+  
+  - name: CEME
+    regions:
+    - PT
+    start_date: "2027-01-16"
+    byoe:
+      fora_vazio: 0.135
+      vazio: 0.135
+
+  - name: CEME
+    regions:
+    - PT::RAA
+    - PT::RAM
+    start_date: "2027-01-16"
+    byoe:
+      fora_vazio: 0.175
+      vazio: 0.175
+    networks:
+    - network_id: MOBIE
+      excluded_cpos: 
+      - ENBL

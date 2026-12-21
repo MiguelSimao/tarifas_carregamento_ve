@@ -4,7 +4,7 @@ time_restrictions:
   # PORTUGAL CONTINENTAL (PT)
   # #########################################################################
   - country_code: PT
-    effective_start_date: "2026-01-01"
+    start_date: "2026-01-01"
     schedules:
 
       # =======================================================================
@@ -228,7 +228,7 @@ time_restrictions:
   # REGIÃO AUTÓNOMA DOS AÇORES (PT::RAA)
   # #########################################################################
   - country_code: PT::RAA
-    effective_start_date: "2026-01-01"
+    start_date: "2026-01-01"
     schedules:
 
       # =======================================================================
@@ -487,7 +487,7 @@ time_restrictions:
   # REGIÃO AUTÓNOMA DA MADEIRA (PT::RAM)
   # #########################################################################
   - country_code: PT::RAM
-    effective_start_date: "2026-01-01"
+    start_date: "2026-01-01"
     schedules:
 
       # =======================================================================

@@ -49,7 +49,7 @@ def test_byoe_exporter_calculations(tmp_path):
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             vat=0.23,
             iec=0.0010,
             egme_connection=0.1088,
@@ -196,7 +196,7 @@ def _write_legacy_compile_data_dir(tmp_path):
                 "time_restrictions": [
                     {
                         "country_code": "PT",
-                        "effective_start_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "schedules": [
                             {
                                 "cycle": "diario",
@@ -232,7 +232,7 @@ def _write_legacy_compile_data_dir(tmp_path):
                 "regulated_fees": [
                     {
                         "country_code": "PT",
-                        "effective_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "tar_variants": [
                             {
                                 "voltage_level": "BT",
@@ -294,7 +294,7 @@ def _write_legacy_compile_data_dir(tmp_path):
 
 def test_compile_legacy_csv_generation(tmp_path):
     data_dir = _write_legacy_compile_data_dir(tmp_path)
-    output_json = str(tmp_path / "tariffs_master.json")
+    output_json = str(tmp_path / "tariffs_main.json")
     output_csv = str(tmp_path / "tariffs_legacy_ceme_master.csv")
 
     orig_argv = sys.argv
@@ -326,7 +326,7 @@ def test_compile_legacy_csv_generation(tmp_path):
 
 def test_compile_no_legacy_csv(tmp_path):
     data_dir = _write_legacy_compile_data_dir(tmp_path)
-    output_json = str(tmp_path / "tariffs_master.json")
+    output_json = str(tmp_path / "tariffs_main.json")
     output_csv = str(tmp_path / "tariffs_legacy_ceme_master.csv")
 
     orig_argv = sys.argv

@@ -35,9 +35,6 @@ _templates:
     display_name: Guarda
     included_locations:
     - 0cf4786bf4694eaba793fdc5b01e45a5-1
-    - 0cf4786bf4694eaba793fdc5b01e45a5-2
-    - 0cf4786bf4694eaba793fdc5b01e45a5-3
-    - 0cf4786bf4694eaba793fdc5b01e45a5-4
 
   tesla_castelo_branco: &tesla_castelo_branco
     network_id: TSLA
@@ -45,6 +42,8 @@ _templates:
     included_locations:
     - 24a78962ea224aa2ad717413f8a68166-1
     - 24a78962ea224aa2ad717413f8a68166-2
+    - 24a78962ea224aa2ad717413f8a68166-3
+    - 24a78962ea224aa2ad717413f8a68166-4
 
   tesla_mealhada: &tesla_mealhada
     network_id: TSLA
@@ -111,13 +110,41 @@ _templates:
     network_id: TSLA
     display_name: Alcantarilha
     included_locations:
-    - ALCANTARILHASUPERCHARGER-1
-    - ALCANTARILHASUPERCHARGER-2
-    - ALCANTARILHASUPERCHARGER-3
-    - ALCANTARILHASUPERCHARGER-4
-    - ALCANTARILHASUPERCHARGER-5
-    - ALCANTARILHASUPERCHARGER-6
-    - ALCANTARILHASUPERCHARGER-7
+    - alcantarilhasupercharger-1
+    - alcantarilhasupercharger-2
+    - alcantarilhasupercharger-3
+    - alcantarilhasupercharger-4
+    - alcantarilhasupercharger-5
+
+  tesla_caldas_da_rainha: &tesla_caldas_da_rainha
+    network_id: TSLA
+    display_name: Caldas da Rainha
+    included_locations:
+    - 64c0aa2ceb2a4bd8b4ba62d0e0b054ee-1
+    - 64c0aa2ceb2a4bd8b4ba62d0e0b054ee-2
+    - 64c0aa2ceb2a4bd8b4ba62d0e0b054ee-3
+
+  tesla_rio_tinto: &tesla_rio_tinto
+    network_id: TSLA
+    display_name: Rio Tinto
+    included_locations:
+    - 5d5e47d03f5c41c7ba6dd1abae061aba-1
+    - 5d5e47d03f5c41c7ba6dd1abae061aba-2
+    - 5d5e47d03f5c41c7ba6dd1abae061aba-3
+    - 5d5e47d03f5c41c7ba6dd1abae061aba-4
+
+  tesla_silvares: &tesla_silvares
+    network_id: TSLA
+    display_name: Silvares
+    included_locations:
+    - silvaressupercharger-13975372389
+    - silvaressupercharger-13975372390
+    - silvaressupercharger-13975372391
+    - silvaressupercharger-13975372392
+    - silvaressupercharger-13976271735
+    - silvaressupercharger-13976271736
+    - silvaressupercharger-13976271737
+    - silvaressupercharger-13976271738
 
   # 00
   time_00_04: &time_00_04
@@ -376,6 +403,35 @@ providers:
         price: 0.50
         <<: *time_20_00
 
+    # CALDAS DA RAINHA NON_MEMBER
+    - <<: *tesla_caldas_da_rainha
+      tariffs:
+      - type: DC
+        price: 0.31
+        <<: *time_22_08
+      - type: DC
+        price: 0.72
+        <<: *time_08_22
+
+    # RIO TINTO NON_MEMBER
+    - <<: *tesla_rio_tinto
+      tariffs:
+      - type: DC
+        price: 0.39
+        <<: *time_00_10
+      - type: DC
+        price: 0.77
+        <<: *time_10_20
+      - type: DC
+        price: 0.63
+        <<: *time_20_00
+
+    # SILVARES NON_MEMBER (in construction - TODO: add pricing)
+    # - <<: *tesla_silvares
+    #   tariffs:
+    #   - type: DC
+    #     price: 0.00
+
   - name: Member
     display_name:
     - language: "pt"
@@ -508,6 +564,35 @@ providers:
       - type: DC
         price: 0.32
         <<: *time_20_00
+
+    # CALDAS DA RAINHA MEMBER
+    - <<: *tesla_caldas_da_rainha
+      tariffs:
+      - type: DC
+        price: 0.21
+        <<: *time_22_08
+      - type: DC
+        price: 0.48
+        <<: *time_08_22
+
+    # RIO TINTO MEMBER
+    - <<: *tesla_rio_tinto
+      tariffs:
+      - type: DC
+        price: 0.24
+        <<: *time_00_10
+      - type: DC
+        price: 0.49
+        <<: *time_10_20
+      - type: DC
+        price: 0.40
+        <<: *time_20_00
+
+    # SILVARES MEMBER (in construction - TODO: add pricing)
+    # - <<: *tesla_silvares
+    #   tariffs:
+    #   - type: DC
+    #     price: 0.00
 
 
   - name: MultiPass

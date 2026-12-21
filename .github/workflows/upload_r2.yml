@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  SOURCE_FILE: data/tariffs_master.json
+  SOURCE_FILE: data/tariffs_main.json
 
 jobs:
   upload-to-r2:
@@ -17,7 +17,7 @@ jobs:
     env:
       R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
-      R2_OBJECT_KEY: ${{ vars.R2_OBJECT_KEY || 'tariffs_master.json' }}
+      R2_OBJECT_KEY: ${{ vars.R2_OBJECT_KEY || 'tariffs/v2/main.json' }}
 
     steps:
       - name: Checkout Repository

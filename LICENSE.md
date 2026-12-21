@@ -36,7 +36,7 @@ SOFTWARE.
 
 ## 2. Dataset Files & Specifications (CC-BY-4.0)
 
-All tariff specification dataset files (including YAML files under `data/`, compiled JSON datasets `data/tariffs_master.json`, schemas `data/tariffs_schema.json`, and documentation) are licensed under the **Creative Commons Attribution 4.0 International Public License (CC-BY-4.0)**.
+All tariff specification dataset files (including YAML files under `data/`, compiled JSON datasets `data/tariffs_main.json`, schemas `data/tariffs_schema.json`, and documentation) are licensed under the **Creative Commons Attribution 4.0 International Public License (CC-BY-4.0)**.
 
 ```text
 Creative Commons Attribution 4.0 International (CC BY 4.0)

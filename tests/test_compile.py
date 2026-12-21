@@ -20,7 +20,7 @@ def _write_synthetic_data_dir(tmp_path):
                 "time_restrictions": [
                     {
                         "country_code": region,
-                        "effective_start_date": "2026-01-01",
+                        "start_date": "2026-01-01",
                         "schedules": [
                             {
                                 "cycle": "diario",
@@ -56,8 +56,8 @@ def _write_synthetic_data_dir(tmp_path):
             {
                 "regulated_fees": [
                     {
-                        "country_code": region,
-                        "effective_date": "2026-01-01",
+                        "country_code": "PT",
+                        "start_date": "2026-01-01",
                         "tar_variants": [
                             {
                                 "voltage_level": "BT",
@@ -78,9 +78,28 @@ def _write_synthetic_data_dir(tmp_path):
                         ],
                         "iec": 0.0010,
                         "egme_connection": 0.1088,
-                        "vat": 0.23,
                     }
-                    for region in ("PT", "PT::RAA", "PT::RAM")
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    (fees_dir / "vat_rates.yaml").write_text(
+        yaml.dump(
+            {
+                "vat_rates": [
+                    {"country_code": "PT", "start_date": "2026-01-01", "rate": 0.23},
+                    {
+                        "country_code": "PT::RAA",
+                        "start_date": "2026-01-01",
+                        "rate": 0.16,
+                    },
+                    {
+                        "country_code": "PT::RAM",
+                        "start_date": "2026-01-01",
+                        "rate": 0.22,
+                    },
                 ]
             }
         ),
@@ -155,7 +174,14 @@ def test_compilation_output(tmp_path):
 
     orig_argv = sys.argv
     try:
-        sys.argv = ["tariffs-compile", "-i", data_dir, "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            data_dir,
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         compile_main()
     finally:
         sys.argv = orig_argv
@@ -164,14 +190,16 @@ def test_compilation_output(tmp_path):
     with open(output_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    assert data["schema_version"] == "2.0"
     assert "providers" in data
     assert len(data["providers"]) > 0
     assert "regulated_fees" in data
-    assert len(data["regulated_fees"]) >= 3
-    rf_countries = [rf["country_code"] for rf in data["regulated_fees"]]
-    assert "PT" in rf_countries
-    assert "PT::RAA" in rf_countries
-    assert "PT::RAM" in rf_countries
+    assert len(data["regulated_fees"]) == 1
+    assert data["regulated_fees"][0]["country_code"] == "PT"
+    assert "vat" not in data["regulated_fees"][0]
+    assert "vat_rates" in data
+    vat_by_country = {vr["country_code"]: vr["rate"] for vr in data["vat_rates"]}
+    assert vat_by_country == {"PT": 0.23, "PT::RAA": 0.16, "PT::RAM": 0.22}
 
     # Verify at least one BYOE plan exists and has generated tariffs with voltage levels & time restrictions
     byoe_plans = [
@@ -181,13 +209,21 @@ def test_compilation_output(tmp_path):
         if plan.get("byoe") is not None
     ]
     assert len(byoe_plans) > 0, "No BYOE plan found in compilation output"
+    assert {pl["country_code"]: pl["vat"] for pl in byoe_plans} == {
+        "PT": 0.23,
+        "PT::RAA": 0.16,
+        "PT::RAM": 0.22,
+    }
     first_byoe_tariffs = byoe_plans[0]["networks"][0]["tariffs"]
     assert len(first_byoe_tariffs) > 0
     assert any(t.get("mobie_voltage_level") in ("BT", "MT") for t in first_byoe_tariffs)
     assert any("time_restrictions" in t for t in first_byoe_tariffs)
     tariffs_with_restrs = [t for t in first_byoe_tariffs if "time_restrictions" in t]
     assert all(
-        all(r.get("name") in ("vazio", "fora_vazio", "cheias", "ponta") for r in t["time_restrictions"])
+        all(
+            r.get("name") in ("vazio", "fora_vazio", "cheias", "ponta")
+            for r in t["time_restrictions"]
+        )
         for t in tariffs_with_restrs
     )
     assert not any("tou_period" in t for t in first_byoe_tariffs)
@@ -261,7 +297,14 @@ def test_provider_merging_and_conflict_detection(tmp_path):
     output_file = str(tmp_path / "merged_master.json")
     orig_argv = sys.argv
     try:
-        sys.argv = ["tariffs-compile", "-i", str(dir_path), "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         compile_main()
     finally:
         sys.argv = orig_argv
@@ -305,7 +348,14 @@ def test_provider_merging_and_conflict_detection(tmp_path):
     )
 
     try:
-        sys.argv = ["tariffs-compile", "-i", str(dir_path), "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         with pytest.raises(SystemExit):
             compile_main()
     finally:
@@ -314,11 +364,13 @@ def test_provider_merging_and_conflict_detection(tmp_path):
 
 def test_compiler_driven_multi_region_expansion():
     """Verify that multi-region BYOE plans expand into distinct regional plans with appropriate TAR and time restrictions."""
-    with open("data/tariffs_master.json", "r", encoding="utf-8") as f:
+    with open("data/tariffs_main.json", "r", encoding="utf-8") as f:
         master = json.load(f)
 
     acp_provider = next(p for p in master["providers"] if p["name"] == "ACP Electric")
-    ceme_base_plans = [pl for pl in acp_provider["plans"] if pl["name"] == "CEME Base"]
+    ceme_base_plans = [
+        pl for pl in acp_provider["plans"] if pl["name"] == "CEME Plano Base"
+    ]
 
     # Verify 3 distinct plans generated: PT, PT::RAA, PT::RAM
     regional_codes = {pl["country_code"] for pl in ceme_base_plans}
@@ -329,30 +381,33 @@ def test_compiler_driven_multi_region_expansion():
     assert pt_plan.get("vat") == 0.23
     assert pt_plan.get("includes_vat") is False
     pt_vazio_tar = next(
-        t for t in pt_plan["networks"][0]["tariffs"]
+        t
+        for t in pt_plan["networks"][0]["tariffs"]
         if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0266
     )
     assert pt_vazio_tar["time_restrictions"][0]["start_time"] == "22:00"
     assert pt_vazio_tar["time_restrictions"][0]["end_time"] == "08:00"
 
-    # Verify Madeira plan has RAM TAR rates, 23:00-09:00 Vazio, and 22% VAT
+    # Verify Madeira plan has mainland PT TAR rates, 23:00-09:00 Vazio, and 22% VAT
     ram_plan = next(pl for pl in ceme_base_plans if pl["country_code"] == "PT::RAM")
     assert ram_plan.get("vat") == 0.22
     assert ram_plan.get("includes_vat") is False
     ram_vazio_tar = next(
-        t for t in ram_plan["networks"][0]["tariffs"]
-        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0905
+        t
+        for t in ram_plan["networks"][0]["tariffs"]
+        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0266
     )
     assert ram_vazio_tar["time_restrictions"][0]["start_time"] == "23:00"
     assert ram_vazio_tar["time_restrictions"][0]["end_time"] == "09:00"
 
-    # Verify Azores plan has RAA TAR rates, 22:00-08:00 Vazio, and 16% VAT
+    # Verify Azores plan has mainland PT TAR rates, 22:00-08:00 Vazio, and 16% VAT
     raa_plan = next(pl for pl in ceme_base_plans if pl["country_code"] == "PT::RAA")
     assert raa_plan.get("vat") == 0.16
     assert raa_plan.get("includes_vat") is False
     raa_vazio_tar = next(
-        t for t in raa_plan["networks"][0]["tariffs"]
-        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0905
+        t
+        for t in raa_plan["networks"][0]["tariffs"]
+        if t.get("mobie_fee_type") == "TAR" and t.get("price") == 0.0266
     )
     assert raa_vazio_tar["time_restrictions"][0]["start_time"] == "22:00"
     assert raa_vazio_tar["time_restrictions"][0]["end_time"] == "08:00"
@@ -403,7 +458,14 @@ def test_compilation_excludes_unpublished_plans(tmp_path):
     output_file = str(tmp_path / "output.json")
     orig_argv = sys.argv
     try:
-        sys.argv = ["tariffs-compile", "-i", str(dir_path), "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         compile_main()
     finally:
         sys.argv = orig_argv
@@ -476,7 +538,14 @@ def test_compilation_excludes_unpublished_provider_and_empty_plans(tmp_path):
     output_file = str(tmp_path / "output.json")
     orig_argv = sys.argv
     try:
-        sys.argv = ["tariffs-compile", "-i", str(dir_path), "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         compile_main()
     finally:
         sys.argv = orig_argv
@@ -542,7 +611,14 @@ def test_compile_source_only_exports_dates(tmp_path):
     output_file = str(tmp_path / "output.json")
     orig_argv = sys.argv
     try:
-        sys.argv = ["tariffs-compile", "-i", str(dir_path), "-o", output_file, "--no-legacy-csv"]
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
         compile_main()
     finally:
         sys.argv = orig_argv
@@ -556,6 +632,3 @@ def test_compile_source_only_exports_dates(tmp_path):
         "last_updated": "2026-11-20",
     }
     assert "source" not in by_name["WithOnlyUrlsAndNotes"]
-
-
-

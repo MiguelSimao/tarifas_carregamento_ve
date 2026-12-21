@@ -308,7 +308,7 @@ def test_3h_byoe_plan_expansion_generates_seasonal_tariffs():
     reg_fees = [
         RegulatedFees(
             country_code="PT",
-            effective_date="2026-01-01",
+            start_date="2026-01-01",
             tar_variants=[
                 TarVariant(
                     voltage_level="BT",
@@ -725,15 +725,15 @@ def test_option_a_regulation_document_structure():
     assert len(doc.time_restrictions) == 3
 
     pt_reg = next(r for r in doc.time_restrictions if r.country_code == "PT")
-    assert pt_reg.effective_start_date == "2026-01-01"
+    assert pt_reg.start_date == "2026-01-01"
     assert len(pt_reg.schedules) == 6
 
     raa_reg = next(r for r in doc.time_restrictions if r.country_code == "PT::RAA")
-    assert raa_reg.effective_start_date == "2026-01-01"
+    assert raa_reg.start_date == "2026-01-01"
     assert len(raa_reg.schedules) == 7
 
     ram_reg = next(r for r in doc.time_restrictions if r.country_code == "PT::RAM")
-    assert ram_reg.effective_start_date == "2026-01-01"
+    assert ram_reg.start_date == "2026-01-01"
     assert len(ram_reg.schedules) == 7
 
 

@@ -50,7 +50,7 @@
     "country_code": "PT",
     "website": "https://www.morenergy.pt/",
     "vat_id": "517503689",
-    "telephone": "+351239810309\"",
+    "telephone": "+351239810309",
     "display_name": "Morenergy",
     "parent_id": null
   },
@@ -965,17 +965,6 @@
     "vat_id": "516155164",
     "telephone": "218931025",
     "display_name": "SOLX",
-    "parent_id": null
-  },
-  {
-    "id": "TESLA",
-    "id_ext": "TESLA",
-    "name": "TESLA",
-    "country_code": "PT",
-    "website": "https://www.tesla.com/",
-    "vat_id": "514063858",
-    "telephone": "+351 300 527 476",
-    "display_name": "Tesla",
     "parent_id": null
   },
   {

@@ -1,7 +1,11 @@
 regulated_fees:
 
+##########
+## 2026 ##
+
 - country_code: PT
-  effective_date: "2026-01-01"
+  start_date: "2026-01-01"
+  end_date: "2026-12-31"
   tar_variants:
   - voltage_level: MT
     schedule: "3H"
@@ -37,50 +41,44 @@ regulated_fees:
       rate: 0.0266
   iec: 0.0010
   egme_connection: 0.1088
-  vat: 0.23
 
-- country_code: PT::RAA
-  effective_date: "2026-01-01"
+##########
+## 2027 ##
+
+- country_code: PT
+  start_date: "2027-01-01"
   tar_variants:
+  - voltage_level: MT
+    schedule: "3H"
+    rates:
+    - period: ponta
+      rate: 0.1607
+    - period: cheias
+      rate: 0.0294
+    - period: vazio
+      rate: 0.0149
+  - voltage_level: MT
+    schedule: "2H"
+    rates:
+    - period: cheias
+      rate: 0.0576
+    - period: vazio
+      rate: 0.0149
   - voltage_level: BT
     schedule: "3H"
     rates:
     - period: ponta
-      rate: 0.1127
+      rate: 0.1947
     - period: cheias
-      rate: 0.1060
+      rate: 0.0622
     - period: vazio
-      rate: 0.0905
+      rate: 0.0252
   - voltage_level: BT
     schedule: "2H"
     rates:
     - period: cheias
-      rate: 0.1080
+      rate: 0.0897
     - period: vazio
-      rate: 0.0905
+      rate: 0.0252
   iec: 0.0010
-  egme_connection: 0.1088
-  vat: 0.16
-
-- country_code: PT::RAM
-  effective_date: "2026-01-01"
-  tar_variants:
-  - voltage_level: BT
-    schedule: "3H"
-    rates:
-    - period: ponta
-      rate: 0.1127
-    - period: cheias
-      rate: 0.1060
-    - period: vazio
-      rate: 0.0905
-  - voltage_level: BT
-    schedule: "2H"
-    rates:
-    - period: cheias
-      rate: 0.1080
-    - period: vazio
-      rate: 0.0905
-  iec: 0.0010
-  egme_connection: 0.1088
-  vat: 0.22
+  egme_connection: 0.0520

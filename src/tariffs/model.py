@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+import datetime
 from enum import Enum
 from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
-from .regulated_fees import RegulatedFees, TariffPeriod, TariffSchedule, TimeRestriction
+from .regulated_fees import (
+    RegulatedFees,
+    TariffPeriod,
+    TariffSchedule,
+    TimeRestriction,
+    VatRate,
+)
 
 
 class MobieVoltageLevel(str, Enum):
@@ -81,12 +88,30 @@ class DisplayText(BaseModel):
 class TariffTier(BaseModel):
     min: float | None = None
     max: float | None = None
+    min_power_avg: float | None = Field(
+        default=None,
+        description="Minimum observed/average session power in kW",
+    )
+    max_power_avg: float | None = Field(
+        default=None,
+        description="Maximum observed/average session power in kW",
+    )
     price: float
     unit: DimensionType | None = None
     start_after: float | None = Field(
         default=None,
         description="Threshold offset / grace period in minutes before the fee applies",
     )
+
+    @model_validator(mode="after")
+    def validate_power_bounds(self) -> "TariffTier":
+        has_nominal = self.min is not None or self.max is not None
+        has_avg = self.min_power_avg is not None or self.max_power_avg is not None
+        if has_nominal and has_avg:
+            raise ValueError(
+                'Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff tier'
+            )
+        return self
 
 
 class Tariff(BaseModel):
@@ -97,6 +122,14 @@ class Tariff(BaseModel):
     mobie_voltage_level: MobieVoltageLevel | None = None
     min: float | None = None
     max: float | None = None
+    min_power_avg: float | None = Field(
+        default=None,
+        description="Minimum observed/average session power in kW",
+    )
+    max_power_avg: float | None = Field(
+        default=None,
+        description="Maximum observed/average session power in kW",
+    )
     start_after: float | None = Field(
         default=None,
         description="Threshold offset / grace period in minutes before the fee applies",
@@ -104,6 +137,8 @@ class Tariff(BaseModel):
     tiers: list[TariffTier] | None = None
     time_restrictions: list[TimeRestriction] | None = None
     tou_period: TariffPeriod | None = None
+    start_date: str | None = None
+    end_date: str | None = None
     byoe: bool | None = Field(
         default=None,
         description="Placeholder indicator for BYOE tariff expansion",
@@ -127,8 +162,23 @@ class Tariff(BaseModel):
         if self.price is not None and self.tiers is not None:
             raise ValueError('Cannot specify both "price" and "tiers" in a tariff')
 
+        has_nominal = self.min is not None or self.max is not None
+        has_avg = self.min_power_avg is not None or self.max_power_avg is not None
+        if has_nominal and has_avg:
+            raise ValueError(
+                'Cannot specify both "min"/"max" and "min_power_avg"/"max_power_avg" in a tariff'
+            )
+
         if self.tiers:
             for tier in self.tiers:
+                tier_has_nominal = tier.min is not None or tier.max is not None
+                tier_has_avg = (
+                    tier.min_power_avg is not None or tier.max_power_avg is not None
+                )
+                if (has_nominal and tier_has_avg) or (has_avg and tier_has_nominal):
+                    raise ValueError(
+                        'Cannot mix "min"/"max" and "min_power_avg"/"max_power_avg" between a tariff and its tiers'
+                    )
                 if tier.unit is None:
                     tier.unit = self.unit
                 if tier.start_after is None and self.start_after is not None:
@@ -236,7 +286,11 @@ def _normalize_tou_rates(
 
 
 class ByoeConfig(BaseModel):
-    start_date: str | None = None
+    start_date: str | None = Field(
+        default=None,
+        deprecated=True,
+        description="Deprecated: use Plan.start_date instead",
+    )
     cycle: Literal["diario", "semanal"] | None = None
     schedule: TariffSchedule | None = Field(
         default=None,
@@ -349,6 +403,32 @@ class Source(BaseModel):
         return v
 
 
+class ExcludedPeriod(BaseModel):
+    start_date: str = Field(
+        description="Inclusive start date (ISO 8601, e.g. '2026-12-21') of the excluded period",
+    )
+    end_date: str = Field(
+        description="Inclusive end date (ISO 8601, e.g. '2026-12-31') of the excluded period",
+    )
+
+    @field_validator("start_date", "end_date", mode="before")
+    @classmethod
+    def parse_date_str(cls, v):
+        if v is not None and not isinstance(v, str):
+            return v.isoformat() if hasattr(v, "isoformat") else str(v)
+        return v
+
+    @model_validator(mode="after")
+    def validate_date_order(self) -> "ExcludedPeriod":
+        start = datetime.date.fromisoformat(self.start_date)
+        end = datetime.date.fromisoformat(self.end_date)
+        if start > end:
+            raise ValueError(
+                f"ExcludedPeriod start_date '{self.start_date}' must not be after end_date '{self.end_date}'."
+            )
+        return self
+
+
 class Plan(BaseModel):
     name: str
     display_name: list[DisplayText] | None = Field(
@@ -367,6 +447,10 @@ class Plan(BaseModel):
     )
     start_date: str | None = None
     end_date: str | None = None
+    excluded_periods: list[ExcludedPeriod] | None = Field(
+        default=None,
+        description="Date ranges during which this plan is excluded/superseded (e.g. during a promotional period)",
+    )
     cost: float | None = None
     months: int | None = None
     period: str | None = None
@@ -454,10 +538,7 @@ class Provider(BaseModel):
         default=True,
         description="Whether this provider should be published and included in compilation",
     )
-    url: str | None = Field(
-        default=None,
-        description="The provider's main URL"
-    )
+    url: str | None = Field(default=None, description="The provider's main URL")
     app_url: AppUrl | None = Field(
         default=None,
         validation_alias=AliasChoices("app_url", "app_urls"),
@@ -509,8 +590,10 @@ class Provider(BaseModel):
 
 
 class TariffDocument(BaseModel):
+    schema_version: str = "2.0"
     providers: list[Provider]
     regulated_fees: list[RegulatedFees] | None = None
+    vat_rates: list[VatRate] | None = None
 
 
 class Connector(BaseModel):

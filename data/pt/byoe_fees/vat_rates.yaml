@@ -1,0 +1,13 @@
+vat_rates:
+
+- country_code: PT
+  start_date: "2026-01-01"
+  rate: 0.23
+
+- country_code: PT::RAA
+  start_date: "2026-01-01"
+  rate: 0.16
+
+- country_code: PT::RAM
+  start_date: "2026-01-01"
+  rate: 0.22

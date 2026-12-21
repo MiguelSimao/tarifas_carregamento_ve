@@ -14,8 +14,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-05-01"
     byoe:
-      start_date: "2026-05-01"
       schedule: 2H
       includes_egme: true
       includes_iec: false
@@ -36,8 +36,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-05-01"
     byoe:
-      start_date: "2026-05-01"
       schedule: 2H
       includes_egme: true
       includes_iec: false
@@ -58,8 +58,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-05-01"
     byoe:
-      start_date: "2026-05-01"
       schedule: 2H
       includes_egme: true
       includes_iec: false
@@ -85,8 +85,8 @@ providers:
     - PT
     - PT::RAA
     - PT::RAM
+    start_date: "2026-05-01"
     byoe:
-      start_date: "2026-05-01"
       schedule: 2H
       includes_egme: true
       includes_iec: false

@@ -8,10 +8,12 @@ import yaml
 from pydantic import ValidationError
 
 from .model import TariffDocument
+from .plan_merger import inherit_lean_plans
 from .regulated_fees import (
     RegulatedFeesDocument,
     TariffSchedule,
     TimeRestrictionsDocument,
+    VatRatesDocument,
 )
 
 STALE_CHECK_DAYS = 30
@@ -72,9 +74,9 @@ def _cross_validate_tariff_doc(
     for prov in doc.providers:
         if not getattr(prov, "publish", True):
             continue
-        for plan in prov.plans:
-            if not getattr(plan, "publish", True):
-                continue
+        published_plans = [p for p in prov.plans if getattr(p, "publish", True)]
+        resolved_plans = inherit_lean_plans(published_plans)
+        for plan in resolved_plans:
             if plan.end_date is not None:
                 try:
                     end_dt = _parse_iso_date(plan.end_date)
@@ -170,6 +172,8 @@ def _validate_file(file_path: str) -> bool:
 
         if "regulated_fees" in data:
             RegulatedFeesDocument.model_validate(data)
+        elif "vat_rates" in data:
+            VatRatesDocument.model_validate(data)
         elif "time_restrictions_definitions" in data or "time_restrictions" in data:
             TimeRestrictionsDocument.model_validate(data)
         else:

@@ -34,9 +34,13 @@ providers:
 
   app_id:
     android: energy.octopus.electricjuice
+  
   plans:
   - name: Base
     country_code: PT
+    payment_methods:
+    - RFID_CARD
+    - APP
     networks:
     - network_id: MOBIE
       excluded_cpos:
@@ -110,6 +114,9 @@ providers:
     country_code: PT
     cost: 12.0
     months: 1
+    payment_methods:
+    - RFID_CARD
+    - APP
     networks:
     - network_id: MOBIE
       included_cpos:
@@ -125,6 +132,9 @@ providers:
     country_code: PT
     cost: 2.0
     months: 1
+    payment_methods:
+    - RFID_CARD
+    - APP
     networks:
     - network_id: HORZ
       tariffs:

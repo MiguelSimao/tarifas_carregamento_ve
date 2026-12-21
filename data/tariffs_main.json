@@ -7865,6 +7865,12 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -7939,6 +7945,12 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8013,6 +8025,12 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8077,6 +8095,231 @@
                   "unit": "energy",
                   "mobie_fee_type": "CEME",
                   "start_date": "2027-01-01"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.23,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "schedule": "1H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "all_day": 0.2142
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.2142,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAA",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.16,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "schedule": "1H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "all_day": 0.2142
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.2142,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAM",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.22,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "schedule": "1H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "all_day": 0.2142
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.2142,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME"
                 }
               ]
             }
@@ -8087,6 +8330,12 @@
           "publish": true,
           "country_code": "PT",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8121,9 +8370,6 @@
           "networks": [
             {
               "network_id": "MOBIE",
-              "excluded_cpos": [
-                "EDPC"
-              ],
               "tariffs": [
                 {
                   "price": 0.1088,
@@ -8243,6 +8489,12 @@
           "publish": true,
           "country_code": "PT::RAA",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8277,9 +8529,6 @@
           "networks": [
             {
               "network_id": "MOBIE",
-              "excluded_cpos": [
-                "EDPC"
-              ],
               "tariffs": [
                 {
                   "price": 0.1088,
@@ -8399,6 +8648,12 @@
           "publish": true,
           "country_code": "PT::RAM",
           "start_date": "2026-07-01",
+          "excluded_periods": [
+            {
+              "start_date": "2026-12-21",
+              "end_date": "2026-12-31"
+            }
+          ],
           "payment_methods": [
             "RFID_CARD",
             "APP"
@@ -8433,9 +8688,6 @@
           "networks": [
             {
               "network_id": "MOBIE",
-              "excluded_cpos": [
-                "EDPC"
-              ],
               "tariffs": [
                 {
                   "price": 0.1088,
@@ -8545,6 +8797,348 @@
                     }
                   ],
                   "start_date": "2027-01-01"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Bi-horário Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa Bi-horário"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa Bi-horário"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.23,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "vazio": 0.1542,
+            "fora_vazio": 0.2261
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.1542,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "price": 0.2261,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Bi-horário Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa Bi-horário"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa Bi-horário"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAA",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.16,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "vazio": 0.1542,
+            "fora_vazio": 0.2261
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.1542,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "22:00",
+                      "end_time": "08:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "price": 0.2261,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "08:00",
+                      "end_time": "22:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CEME Casa Bi-horário Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "CEME Casa Bi-horário"
+            },
+            {
+              "language": "en",
+              "text": "CEME Casa Bi-horário"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT::RAM",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "RFID_CARD",
+            "APP"
+          ],
+          "includes_vat": false,
+          "vat": 0.22,
+          "contract_conditions": [
+            "ENERGY_AT_HOME"
+          ],
+          "notes": [
+            {
+              "language": "pt",
+              "text": "Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional."
+            },
+            {
+              "language": "en",
+              "text": "Home Customer (-20%). Excludes EDPC during the EDP Home Promo period."
+            }
+          ],
+          "byoe": {
+            "cycle": "diario",
+            "schedule": "2H",
+            "includes_vat": false,
+            "includes_tar": true,
+            "includes_iec": false,
+            "includes_egme": false,
+            "activation_fee": 0.0,
+            "renewable_energy": true,
+            "vazio": 0.1542,
+            "fora_vazio": 0.2261
+          },
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "excluded_cpos": [
+                "EDPC"
+              ],
+              "tariffs": [
+                {
+                  "price": 0.1088,
+                  "unit": "flat",
+                  "mobie_fee_type": "EGME",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.001,
+                  "unit": "energy",
+                  "mobie_fee_type": "IEC",
+                  "start_date": "2026-01-01",
+                  "end_date": "2026-12-31"
+                },
+                {
+                  "price": 0.1542,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "vazio",
+                      "start_time": "23:00",
+                      "end_time": "09:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "price": 0.2261,
+                  "unit": "energy",
+                  "mobie_fee_type": "CEME",
+                  "time_restrictions": [
+                    {
+                      "name": "fora_vazio",
+                      "start_time": "09:00",
+                      "end_time": "23:00",
+                      "days_of_week": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -10010,6 +10604,44 @@
                 {
                   "type": "DC",
                   "price": 0.47,
+                  "unit": "energy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EDP-Home Flat Promo",
+          "display_name": [
+            {
+              "language": "pt",
+              "text": "EDP Casa Promocional"
+            },
+            {
+              "language": "en",
+              "text": "EDP Home Promo"
+            }
+          ],
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "payment_methods": [
+            "APP"
+          ],
+          "vat": 0.23,
+          "networks": [
+            {
+              "network_id": "EDPC",
+              "tariffs": [
+                {
+                  "type": "AC",
+                  "price": 0.49,
+                  "unit": "energy"
+                },
+                {
+                  "type": "DC",
+                  "price": 0.49,
                   "unit": "energy"
                 }
               ]

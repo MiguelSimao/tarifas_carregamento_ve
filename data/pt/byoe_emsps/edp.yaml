@@ -81,6 +81,9 @@ providers:
     - PT::RAM
     start_date: "2026-07-01"
     end_date: "2026-12-31"
+    excluded_periods:
+    - start_date: "2026-12-21"
+      end_date: "2026-12-31"
     byoe:
       schedule: 1H
       includes_egme: false
@@ -111,6 +114,42 @@ providers:
     byoe:
       all_day: 0.2341
 
+  - name: CEME Casa Promo
+    display_name:
+    - language: pt
+      text: CEME Casa
+    - language: en
+      text: CEME Casa
+    country_code: PT
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2026-12-21"
+    end_date: "2026-12-31"
+    byoe:
+      schedule: 1H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: true
+      renewable_energy: true
+      activation_fee: 0.0
+      all_day: 0.2142
+    contract_conditions:
+    - ENERGY_AT_HOME
+    notes:
+    - language: pt
+      text: Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional.
+    - language: en
+      text: Home Customer (-20%). Excludes EDPC during the EDP Home Promo period.
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
+      - EDPC
+
   - name: CEME Casa Bi-horário
     country_code: PT
     regions:
@@ -119,6 +158,9 @@ providers:
     - PT::RAM
     start_date: "2026-07-01"
     end_date: "2026-12-31"
+    excluded_periods:
+    - start_date: "2026-12-21"
+      end_date: "2026-12-31"
     byoe:
       schedule: 2H
       includes_egme: false
@@ -141,8 +183,6 @@ providers:
     - APP
     networks:
     - network_id: MOBIE
-      excluded_cpos: 
-      - EDPC
 
   - name: CEME Casa Bi-horário
     regions:
@@ -153,6 +193,44 @@ providers:
     byoe:
       fora_vazio: 0.2471
       vazio: 0.1685
+
+  - name: CEME Casa Bi-horário Promo
+    display_name:
+    - language: pt
+      text: CEME Casa Bi-horário
+    - language: en
+      text: CEME Casa Bi-horário
+    country_code: PT
+    regions:
+    - PT
+    - PT::RAA
+    - PT::RAM
+    start_date: "2026-12-21"
+    end_date: "2026-12-31"
+    byoe:
+      schedule: 2H
+      includes_egme: false
+      includes_iec: false
+      includes_tar: true
+      renewable_energy: true
+      activation_fee: 0.0
+      cycle: diario
+      fora_vazio: 0.2261
+      vazio: 0.1542
+    contract_conditions:
+    - ENERGY_AT_HOME
+    notes:
+    - language: pt
+      text: Cliente Casa (-20%). Exclui EDPC durante o período promocional EDP Casa Promocional.
+    - language: en
+      text: Home Customer (-20%). Excludes EDPC during the EDP Home Promo period.
+    payment_methods:
+    - RFID_CARD
+    - APP
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
+      - EDPC
 
   - name: CEME Casa + UVE
     country_code: PT

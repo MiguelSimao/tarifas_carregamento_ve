@@ -15,6 +15,7 @@ This guide documents all breaking and non-breaking changes introduced when movin
 | Document root | Added `schema_version` (set to `"2.0"`) | No (additive) |
 | Document root | Added `vat_rates` array (`list[VatRate]`) | No (additive) |
 | `Tariff` | Added optional `start_date` and `end_date`; **multiple entries for the same fee type/period can now coexist in one plan for different calendar dates** | **Yes** |
+| `Plan` | Added optional `excluded_periods` array (`list[ExcludedPeriod]`) of inclusive `{start_date, end_date}` ranges where a plan is temporarily superseded | No (additive) |
 | `Tariff` / `TariffTier` | Added optional `min_power_avg` and `max_power_avg` (mutually exclusive with `min`/`max`) | **Yes** (new matching semantics) |
 | `RegulatedFees` | Renamed `effective_date` → `start_date`; removed `vat` field | **Yes** |
 | `RegulationTimeRestrictions` | Renamed `effective_start_date` → `start_date` (no longer accepts aliases) | **Yes** |
@@ -180,6 +181,47 @@ The compiled JSON root now includes `"schema_version": "2.0"`. Consumers should 
 > [!IMPORTANT]
 > Make sure to re-run `uv run tariffs-generate-schema` and `uv run tariffs-compile` when issuing the final v2.0 release artifacts so `data/tariffs_schema.json` and `data/tariffs_main.json` both emit `"2.0"`.
 
+### 1.5 Plan Excluded Periods (`excluded_periods`)
+
+`Plan` now supports an optional `excluded_periods` array of inclusive ISO date ranges (`YYYY-MM-DD`):
+
+- `start_date`: first calendar date the plan is excluded (inclusive)
+- `end_date`: last calendar date the plan is excluded (inclusive, must be `>= start_date`)
+
+This lets a long-running plan keep its original `[start_date, end_date]` window and history while being temporarily superseded by a separate promotional plan (for example, `EDP`'s `CEME Casa` excludes `2026-12-21` → `2026-12-31` while `CEME Casa Promo` applies with `excluded_cpos: ["EDPC"]`).
+
+```json
+{
+  "name": "CEME Casa",
+  "country_code": "PT",
+  "start_date": "2026-07-01",
+  "excluded_periods": [
+    {
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-31"
+    }
+  ]
+}
+```
+
+#### Action Required
+
+When determining whether a plan is active for a given `session_date` (`YYYY-MM-DD`), check `excluded_periods` in addition to the plan's `start_date` / `end_date`:
+
+```python
+def is_plan_active(plan: dict, session_date: str) -> bool:
+    start = plan.get("start_date")
+    end = plan.get("end_date")
+    if start is not None and session_date < start:
+        return False
+    if end is not None and session_date > end:
+        return False
+    for period in plan.get("excluded_periods") or []:
+        if period["start_date"] <= session_date <= period["end_date"]:
+            return False
+    return True
+```
+
 ---
 
 ## 2. For YAML Authors & Maintainers
@@ -213,6 +255,7 @@ The compiled JSON root now includes `"schema_version": "2.0"`. Consumers should 
        all_day: 0.2926
    ```
    Differing values for static metadata fields across lean plans sharing the same `name` raise a validation error.
+   - `excluded_periods` is treated as static plan metadata: define it on the first plan entry and subsequent lean entries inherit it automatically during compilation.
 3. **Regulated fees & time restrictions**:
    - In `data/pt/byoe_fees/regulated_fees.yaml`, replace `effective_date` with `start_date`, add `end_date` where applicable, and remove `vat`.
    - Maintain VAT rates separately in `data/pt/byoe_fees/vat_rates.yaml`.
@@ -222,7 +265,7 @@ The compiled JSON root now includes `"schema_version": "2.0"`. Consumers should 
 
 ## 3. For Python Library Consumers (`src/tariffs`)
 
-- New models and exports: `VatRate`, `VatRatesDocument`, `find_matching_regulated_fees_list`, `find_matching_vat_rate`.
+- New models and exports: `ExcludedPeriod`, `VatRate`, `VatRatesDocument`, `find_matching_regulated_fees_list`, `find_matching_vat_rate`.
 - New module `tariffs.plan_merger` providing `inherit_lean_plans`, `clamp_tariff_dates`, and `merge_expanded_plans`.
 - `expand_byoe_plan` / `expand_byoe_plans` now accept an optional `vat_rates_list: list[VatRate] | None = None` parameter and resolve all overlapping regulated fee windows rather than only a single effective-date snapshot.
 - `find_matching_regulated_fees` now checks parent country codes (`PT::RAA` → `PT`) and filters by both `start_date` and optional `end_date`.

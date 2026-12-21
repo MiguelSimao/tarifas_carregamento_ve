@@ -225,3 +225,31 @@ def test_select_active_pt_plan_respects_date_and_region():
 
     assert _select_active_pt_plan([p2026, p2027_pt, p2027_islands], "2026-12-21") is p2026
     assert _select_active_pt_plan([p2026, p2027_pt, p2027_islands], "2027-01-16") is p2027_pt
+
+
+def test_inherit_and_merge_preserves_excluded_periods():
+    p1 = Plan(
+        name="CEME Casa",
+        country_code="PT",
+        start_date="2026-07-01",
+        end_date="2026-12-31",
+        excluded_periods=[{"start_date": "2026-12-21", "end_date": "2026-12-31"}],
+        byoe=ByoeConfig(schedule="1H", all_day=0.2142),
+        networks=[Network(network_id="MOBIE")],
+    )
+    p2 = Plan(
+        name="CEME Casa",
+        start_date="2027-01-01",
+        byoe=ByoeConfig(all_day=0.2341),
+    )
+
+    resolved = inherit_lean_plans([p1, p2])
+    assert resolved[1].excluded_periods == resolved[0].excluded_periods
+
+    merged = merge_expanded_plans(resolved)
+    assert len(merged) == 1
+    assert merged[0].start_date == "2026-07-01"
+    assert merged[0].end_date is None
+    assert merged[0].excluded_periods is not None
+    assert merged[0].excluded_periods[0].start_date == "2026-12-21"
+    assert merged[0].excluded_periods[0].end_date == "2026-12-31"

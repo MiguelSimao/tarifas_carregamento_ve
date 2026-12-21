@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 from enum import Enum
 from typing import Literal
 
@@ -402,6 +403,32 @@ class Source(BaseModel):
         return v
 
 
+class ExcludedPeriod(BaseModel):
+    start_date: str = Field(
+        description="Inclusive start date (ISO 8601, e.g. '2026-12-21') of the excluded period",
+    )
+    end_date: str = Field(
+        description="Inclusive end date (ISO 8601, e.g. '2026-12-31') of the excluded period",
+    )
+
+    @field_validator("start_date", "end_date", mode="before")
+    @classmethod
+    def parse_date_str(cls, v):
+        if v is not None and not isinstance(v, str):
+            return v.isoformat() if hasattr(v, "isoformat") else str(v)
+        return v
+
+    @model_validator(mode="after")
+    def validate_date_order(self) -> "ExcludedPeriod":
+        start = datetime.date.fromisoformat(self.start_date)
+        end = datetime.date.fromisoformat(self.end_date)
+        if start > end:
+            raise ValueError(
+                f"ExcludedPeriod start_date '{self.start_date}' must not be after end_date '{self.end_date}'."
+            )
+        return self
+
+
 class Plan(BaseModel):
     name: str
     display_name: list[DisplayText] | None = Field(
@@ -420,6 +447,10 @@ class Plan(BaseModel):
     )
     start_date: str | None = None
     end_date: str | None = None
+    excluded_periods: list[ExcludedPeriod] | None = Field(
+        default=None,
+        description="Date ranges during which this plan is excluded/superseded (e.g. during a promotional period)",
+    )
     cost: float | None = None
     months: int | None = None
     period: str | None = None

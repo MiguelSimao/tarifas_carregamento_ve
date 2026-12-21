@@ -1610,3 +1610,31 @@ def test_byoe_expansion_with_voltage_level_placeholder():
     # Only BT tariffs should be generated for this placeholder
     assert all(t.mobie_voltage_level == MobieVoltageLevel.BT for t in tariffs)
     assert sorted(t.price for t in tariffs) == [0.24, 0.32]
+
+
+def test_plan_excluded_periods_validation():
+    import datetime
+
+    plan = Plan(
+        name="CEME Casa",
+        country_code="PT",
+        start_date="2026-07-01",
+        excluded_periods=[
+            {
+                "start_date": datetime.date(2026, 12, 21),
+                "end_date": datetime.date(2026, 12, 31),
+            }
+        ],
+        networks=[Network(network_id="MOBIE")],
+    )
+    assert plan.excluded_periods is not None
+    assert plan.excluded_periods[0].start_date == "2026-12-21"
+    assert plan.excluded_periods[0].end_date == "2026-12-31"
+
+    with pytest.raises(ValidationError, match="must not be after end_date"):
+        Plan(
+            name="CEME Casa",
+            country_code="PT",
+            excluded_periods=[{"start_date": "2026-12-31", "end_date": "2026-12-21"}],
+            networks=[Network(network_id="MOBIE")],
+        )

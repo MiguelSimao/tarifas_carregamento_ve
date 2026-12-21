@@ -432,6 +432,26 @@
       "title": "DisplayText",
       "type": "object"
     },
+    "ExcludedPeriod": {
+      "properties": {
+        "start_date": {
+          "description": "Inclusive start date (ISO 8601, e.g. '2026-12-21') of the excluded period",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "description": "Inclusive end date (ISO 8601, e.g. '2026-12-31') of the excluded period",
+          "title": "End Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "title": "ExcludedPeriod",
+      "type": "object"
+    },
     "MobieFeeType": {
       "enum": [
         "CEME",
@@ -650,6 +670,22 @@
           ],
           "default": null,
           "title": "End Date"
+        },
+        "excluded_periods": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ExcludedPeriod"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date ranges during which this plan is excluded/superseded (e.g. during a promotional period)",
+          "title": "Excluded Periods"
         },
         "cost": {
           "anyOf": [

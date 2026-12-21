@@ -16,6 +16,7 @@ _STATIC_PLAN_FIELDS = (
     "cost",
     "months",
     "period",
+    "excluded_periods",
 )
 
 _STATIC_BYOE_FIELDS = (

@@ -14,6 +14,8 @@ providers:
       - APP
     cost: 25.00
     months: 12
+    contract_conditions:
+    - PARTNERSHIP
     networks:
     - network_id: EDPC
       tariffs:
@@ -33,6 +35,8 @@ providers:
     end_date: "2026-12-31"
     payment_methods:
       - APP
+    contract_conditions:
+    - ENERGY_AT_HOME
     networks:
     - network_id: EDPC
       tariffs:

@@ -632,3 +632,119 @@ def test_compile_source_only_exports_dates(tmp_path):
         "last_updated": "2026-11-20",
     }
     assert "source" not in by_name["WithOnlyUrlsAndNotes"]
+
+
+def test_byoe_explicit_avg_power_tiered_tariffs_include_regulated_fees(tmp_path):
+    """BYOE plans with explicit avg_power tiered tariffs must still expand regulated fees, VAT, and tou_period."""
+    import sys
+
+    data_dir = _write_synthetic_data_dir(tmp_path)
+    emsps_dir = os.path.join(data_dir, "byoe_emsps")
+    with open(os.path.join(emsps_dir, "explicit_byoe.yaml"), "w", encoding="utf-8") as f:
+        yaml.dump(
+            {
+                "providers": [
+                    {
+                        "name": "ExplicitTieredBYOE",
+                        "source": {"last_checked": "2026-12-22"},
+                        "plans": [
+                            {
+                                "name": "CEME (min)",
+                                "country_code": "PT",
+                                "regions": ["PT", "PT::RAA"],
+                                "start_date": "2026-12-21",
+                                "includes_vat": False,
+                                "byoe": {
+                                    "schedule": "2H",
+                                    "cycle": "diario",
+                                    "includes_vat": False,
+                                    "includes_egme": False,
+                                    "includes_iec": False,
+                                    "includes_tar": False,
+                                },
+                                "networks": [
+                                    {
+                                        "network_id": "MOBIE",
+                                        "tariffs": [
+                                            {
+                                                "unit": "time",
+                                                "mobie_fee_type": "CEME",
+                                                "tou_period": "vazio",
+                                                "tiers": [
+                                                    {"max_power_avg": 5.55, "price": 0.0092},
+                                                    {"min_power_avg": 5.55, "price": 0.0175},
+                                                ],
+                                            },
+                                            {
+                                                "unit": "time",
+                                                "mobie_fee_type": "CEME",
+                                                "tou_period": "fora_vazio",
+                                                "tiers": [
+                                                    {"max_power_avg": 5.55, "price": 0.0086},
+                                                    {"min_power_avg": 5.55, "price": 0.0163},
+                                                ],
+                                            },
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ]
+            },
+            f,
+        )
+
+    output_file = str(tmp_path / "explicit_master.json")
+    orig_argv = sys.argv
+    try:
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            data_dir,
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
+        compile_main()
+    finally:
+        sys.argv = orig_argv
+
+    with open(output_file, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    prov = next(p for p in data["providers"] if p["name"] == "ExplicitTieredBYOE")
+    assert {pl["country_code"]: pl["vat"] for pl in prov["plans"]} == {
+        "PT": 0.23,
+        "PT::RAA": 0.16,
+    }
+
+    pt_plan = next(pl for pl in prov["plans"] if pl["country_code"] == "PT")
+    tariffs = pt_plan["networks"][0]["tariffs"]
+    fee_types = {t.get("mobie_fee_type") for t in tariffs}
+    assert fee_types == {"EGME", "IEC", "CEME", "TAR"}
+
+    ceme_tariffs = [t for t in tariffs if t.get("mobie_fee_type") == "CEME"]
+    assert len(ceme_tariffs) == 2
+    for t in ceme_tariffs:
+        assert t["unit"] == "time"
+        assert "tou_period" not in t
+        assert "time_restrictions" in t
+        assert len(t["tiers"]) == 2
+        assert "max_power_avg" in t["tiers"][0]
+        assert "min_power_avg" in t["tiers"][1]
+
+    tar_tariffs = [t for t in tariffs if t.get("mobie_fee_type") == "TAR"]
+    assert len(tar_tariffs) == 4  # BT/MT x vazio/fora_vazio
+    assert {t["mobie_voltage_level"] for t in tar_tariffs} == {"BT", "MT"}
+
+    egme_tariffs = [t for t in tariffs if t.get("mobie_fee_type") == "EGME"]
+    assert len(egme_tariffs) == 1
+    assert egme_tariffs[0]["unit"] == "flat"
+    assert egme_tariffs[0]["price"] == 0.1088
+
+    iec_tariffs = [t for t in tariffs if t.get("mobie_fee_type") == "IEC"]
+    assert len(iec_tariffs) == 1
+    assert iec_tariffs[0]["unit"] == "energy"
+    assert iec_tariffs[0]["price"] == 0.001
+

@@ -259,6 +259,62 @@ def _generate_ceme_tariffs_for_rates(
     return generated_tariffs
 
 
+def _resolve_explicit_tariffs(
+    explicit_tariffs: list[Tariff],
+    schedule: TariffSchedule | None,
+    cycle: TariffCycle,
+    time_restrictions_list: list[TariffCycleSchedule] | None,
+    reference_date: str,
+    country_code: str | None,
+    discount: Discount | None,
+) -> list[Tariff]:
+    """Resolve tou_period to time_restrictions and apply matching discounts on explicit tariffs."""
+    resolved: list[Tariff] = []
+    for tariff in explicit_tariffs:
+        copies: list[Tariff] = []
+        if tariff.tou_period is not None and time_restrictions_list:
+            restrs_list = resolve_all_time_restrictions(
+                period=tariff.tou_period,
+                cycle=cycle,
+                schedule=schedule or TariffSchedule.BIHORARIO,
+                definitions=time_restrictions_list,
+                country_code=country_code,
+                effective_date=reference_date,
+            )
+            if restrs_list:
+                for restrs in restrs_list:
+                    t_copy = tariff.model_copy(deep=True)
+                    t_copy.time_restrictions = restrs
+                    t_copy.tou_period = None
+                    copies.append(t_copy)
+        if not copies:
+            copies.append(tariff.model_copy(deep=True))
+
+        if discount is not None and not discount.cashback:
+            applies = discount.applies_to or MobieFeeType.CEME
+            for t_copy in copies:
+                matches_fee = (
+                    applies == MobieFeeType.CEME_TOTAL
+                    or t_copy.mobie_fee_type == applies
+                )
+                if not matches_fee:
+                    continue
+                if t_copy.price is not None:
+                    if discount.percentage is not None:
+                        t_copy.price = round(t_copy.price * (1.0 - discount.percentage), 4)
+                    elif discount.flat is not None:
+                        t_copy.price = round(max(0.0, t_copy.price - discount.flat), 4)
+                if t_copy.tiers:
+                    for tier in t_copy.tiers:
+                        if discount.percentage is not None:
+                            tier.price = round(tier.price * (1.0 - discount.percentage), 4)
+                        elif discount.flat is not None:
+                            tier.price = round(max(0.0, tier.price - discount.flat), 4)
+
+        resolved.extend(copies)
+    return resolved
+
+
 def _generate_tariffs_for_restriction(
     byoe: ByoeConfig,
     reg_fees: RegulatedFees | list[tuple[RegulatedFees, str, str | None]],
@@ -270,6 +326,7 @@ def _generate_tariffs_for_restriction(
     max_power: float | None = None,
     voltage_level: MobieVoltageLevel | None = None,
     discount: Discount | None = None,
+    explicit_tariffs: list[Tariff] | None = None,
 ) -> list[Tariff]:
     cycle = byoe.cycle or TariffCycle.DIARIO
     schedule = byoe.schedule
@@ -295,6 +352,12 @@ def _generate_tariffs_for_restriction(
         return val
 
     generated_tariffs: list[Tariff] = []
+    explicit_tariff_ids: set[int] = set()
+    explicit_fee_types = (
+        {t.mobie_fee_type for t in explicit_tariffs if t.mobie_fee_type is not None}
+        if explicit_tariffs is not None
+        else set()
+    )
 
     # 1. Flat activation fee (if specified)
     if byoe.activation_fee is not None and round(byoe.activation_fee, 4) > 0:
@@ -309,7 +372,7 @@ def _generate_tariffs_for_restriction(
         )
 
     # 2. EGME connection fee (flat) from regulated fees (if not included in BYOE plan)
-    if not byoe.includes_egme:
+    if not byoe.includes_egme and MobieFeeType.EGME not in explicit_fee_types:
         for rf, rf_start, rf_end in fee_periods:
             if round(rf.egme_connection, 4) > 0:
                 generated_tariffs.append(
@@ -326,7 +389,7 @@ def _generate_tariffs_for_restriction(
                 )
 
     # 3. IEC regulated energy tax from regulated fees (if not included in BYOE plan)
-    if not byoe.includes_iec:
+    if not byoe.includes_iec and MobieFeeType.IEC not in explicit_fee_types:
         for rf, rf_start, rf_end in fee_periods:
             if round(rf.iec, 4) > 0:
                 generated_tariffs.append(
@@ -342,8 +405,20 @@ def _generate_tariffs_for_restriction(
                     )
                 )
 
-    # 4. CEME energy rates (independent of regulated fee periods)
-    if byoe.rates_by_voltage:
+    # 4. CEME energy rates (independent of regulated fee periods), or explicit tariffs
+    if explicit_tariffs is not None:
+        resolved_explicit = _resolve_explicit_tariffs(
+            explicit_tariffs=explicit_tariffs,
+            schedule=schedule,
+            cycle=cycle,
+            time_restrictions_list=time_restrictions_list,
+            reference_date=today_ref_date,
+            country_code=country_code,
+            discount=discount,
+        )
+        explicit_tariff_ids = {id(t) for t in resolved_explicit}
+        generated_tariffs.extend(resolved_explicit)
+    elif byoe.rates_by_voltage:
         if voltage_level is not None:
             if voltage_level in byoe.rates_by_voltage:
                 generated_tariffs.extend(
@@ -396,7 +471,7 @@ def _generate_tariffs_for_restriction(
         )
 
     # 5. TAR regulated energy fees (if not included in BYOE plan)
-    if not byoe.includes_tar:
+    if not byoe.includes_tar and MobieFeeType.TAR not in explicit_fee_types:
         for rf, rf_start, rf_end in fee_periods:
             for variant in rf.tar_variants:
                 if schedule is not None and variant.schedule is not None and variant.schedule != schedule:
@@ -461,6 +536,8 @@ def _generate_tariffs_for_restriction(
         and discount.applies_to in (MobieFeeType.EGME, MobieFeeType.TAR, MobieFeeType.IEC, MobieFeeType.CEME_TOTAL)
     ):
         for t in generated_tariffs:
+            if id(t) in explicit_tariff_ids:
+                continue
             if t.price is not None:
                 if discount.applies_to == MobieFeeType.CEME_TOTAL and t.mobie_fee_type != MobieFeeType.CEME:
                     if discount.percentage is not None:
@@ -567,17 +644,6 @@ def _expand_single_byoe_plan(
         or plan.byoe.activation_fee is not None
     )
 
-    has_placeholders = any(
-        t.is_byoe_placeholder
-        for n in plan.networks
-        for t in n.tariffs
-    )
-
-    # If no rates provided, no placeholders, and network already has concrete tariffs, don't overwrite
-    has_existing_tariffs = any(len(n.tariffs) > 0 for n in plan.networks)
-    if not has_byoe_rates and not has_placeholders and has_existing_tariffs:
-        return plan
-
     reg_fees_periods = find_matching_regulated_fees_list(
         regulated_fees_list,
         country_code=target_country,
@@ -643,8 +709,22 @@ def _expand_single_byoe_plan(
                     voltage_level=None,
                     discount=network.discount,
                 )
-                if is_discount_applied_in_byoe(network.discount):
-                    network.discount = None
+            else:
+                network.tariffs = _generate_tariffs_for_restriction(
+                    byoe=plan.byoe,
+                    reg_fees=reg_fees_periods,
+                    time_restrictions_list=time_restrictions_list,
+                    reference_date=today_ref_date,
+                    country_code=target_country,
+                    power_type=None,
+                    min_power=None,
+                    max_power=None,
+                    voltage_level=None,
+                    discount=network.discount,
+                    explicit_tariffs=network.tariffs,
+                )
+            if is_discount_applied_in_byoe(network.discount):
+                network.discount = None
 
     return plan
 

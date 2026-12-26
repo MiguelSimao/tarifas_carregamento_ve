@@ -2,13 +2,17 @@ providers:
 - name: Atlante
   app_ids:
     android: com.atlante.charging
-  
+    url: https://atlante.energy/pt-pt/  
+
   source:
-    last_checked: "2026-11-27"
+    url: https://atlante.energy/pt-pt/tarifas-de-energia/
+    last_checked: "2026-12-25"
+    last_updated: "2026-12-25"
 
   plans:
   - name: Base
     country_code: PT
+    end_date: "2026-12-31"
     payment_methods:
       - APP
       - RFID_CARD
@@ -34,8 +38,37 @@ providers:
           - min: 43
             price: 0.55
 
+  - name: Base (2027-01)
+    country_code: PT
+    start_date: "2027-01-01"
+    payment_methods:
+      - APP
+      - RFID_CARD
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
+      - ATLA
+      discount:
+        percentage: 0.05
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+        - tiers:
+          - min: 43
+            price: 0.60
+    - network_id: ATLA
+      discount:
+        percentage: 0.20
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+        - tiers:
+          - min: 43
+            price: 0.60
+
   - name: Atlante GO
     country_code: PT
+    end_date: "2026-12-31"
     payment_methods:
       - APP
       - RFID_CARD
@@ -63,6 +96,36 @@ providers:
           - min: 43
             price: 0.49
 
+  - name: Atlante GO (2027-01)
+    country_code: PT
+    start_date: "2027-01-01"
+    payment_methods:
+      - APP
+      - RFID_CARD
+    cost: 7.99
+    months: 1
+    networks:
+    - network_id: MOBIE
+      excluded_cpos:
+      - ATLA
+      discount:
+        percentage: 0.10
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+        - tiers:
+          - min: 43
+            price: 0.54
+    - network_id: ATLA
+      discount:
+        percentage: 0.25
+        cashback: true
+        applies_to: TOTAL
+      tariffs:
+        - tiers:
+          - min: 43
+            price: 0.54
+
   - name: AD-HOC
     country_code: PT
     payment_methods:
@@ -72,10 +135,7 @@ providers:
       tariffs:
       - type: DC
         tiers:
-        - max: 51
-          price: 0.6
-        - min: 51
-          max: 181
-          price: 0.7
+        - max: 180
+          price: 0.70
         - min: 181
           price: 0.75

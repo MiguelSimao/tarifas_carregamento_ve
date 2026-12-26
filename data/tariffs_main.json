@@ -4,7 +4,6 @@
     {
       "name": "Atlante",
       "publish": true,
-      "url": "https://atlante.energy/pt-pt/",
       "app_url": {
         "android": "https://play.google.com/store/apps/details?id=com.atlante.charging"
       },
@@ -12,13 +11,15 @@
         "android": "com.atlante.charging"
       },
       "source": {
-        "last_checked": "2026-11-27"
+        "last_checked": "2026-12-25",
+        "last_updated": "2026-12-25"
       },
       "plans": [
         {
           "name": "Base",
           "publish": true,
           "country_code": "PT",
+          "end_date": "2026-12-31",
           "payment_methods": [
             "APP",
             "RFID_CARD"
@@ -71,9 +72,66 @@
           ]
         },
         {
+          "name": "Base (2027-01)",
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2027-01-01",
+          "payment_methods": [
+            "APP",
+            "RFID_CARD"
+          ],
+          "vat": 0.23,
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "discount": {
+                "percentage": 0.05,
+                "cashback": true,
+                "applies_to": "TOTAL"
+              },
+              "excluded_cpos": [
+                "ATLA"
+              ],
+              "tariffs": [
+                {
+                  "unit": "energy",
+                  "tiers": [
+                    {
+                      "min": 43.0,
+                      "price": 0.6,
+                      "unit": "energy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "network_id": "ATLA",
+              "discount": {
+                "percentage": 0.2,
+                "cashback": true,
+                "applies_to": "TOTAL"
+              },
+              "tariffs": [
+                {
+                  "unit": "energy",
+                  "tiers": [
+                    {
+                      "min": 43.0,
+                      "price": 0.6,
+                      "unit": "energy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "Atlante GO",
           "publish": true,
           "country_code": "PT",
+          "end_date": "2026-12-31",
           "cost": 7.99,
           "months": 1,
           "payment_methods": [
@@ -128,6 +186,64 @@
           ]
         },
         {
+          "name": "Atlante GO (2027-01)",
+          "publish": true,
+          "country_code": "PT",
+          "start_date": "2027-01-01",
+          "cost": 7.99,
+          "months": 1,
+          "payment_methods": [
+            "APP",
+            "RFID_CARD"
+          ],
+          "vat": 0.23,
+          "networks": [
+            {
+              "network_id": "MOBIE",
+              "discount": {
+                "percentage": 0.1,
+                "cashback": true,
+                "applies_to": "TOTAL"
+              },
+              "excluded_cpos": [
+                "ATLA"
+              ],
+              "tariffs": [
+                {
+                  "unit": "energy",
+                  "tiers": [
+                    {
+                      "min": 43.0,
+                      "price": 0.54,
+                      "unit": "energy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "network_id": "ATLA",
+              "discount": {
+                "percentage": 0.25,
+                "cashback": true,
+                "applies_to": "TOTAL"
+              },
+              "tariffs": [
+                {
+                  "unit": "energy",
+                  "tiers": [
+                    {
+                      "min": 43.0,
+                      "price": 0.54,
+                      "unit": "energy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "AD-HOC",
           "publish": true,
           "country_code": "PT",
@@ -144,13 +260,7 @@
                   "unit": "energy",
                   "tiers": [
                     {
-                      "max": 51.0,
-                      "price": 0.6,
-                      "unit": "energy"
-                    },
-                    {
-                      "min": 51.0,
-                      "max": 181.0,
+                      "max": 180.0,
                       "price": 0.7,
                       "unit": "energy"
                     },
@@ -35326,10 +35436,10 @@
       "publish": true,
       "url": "https://electroverse.com/",
       "app_url": {
-        "android": "https://play.google.com/store/apps/details?id=energy.octopus.electricjuice"
+        "android": "https://play.google.com/store/apps/details?id=energy.octopus.electricjuice.android"
       },
       "app_id": {
-        "android": "energy.octopus.electricjuice"
+        "android": "energy.octopus.electricjuice.android"
       },
       "source": {
         "last_updated": "2026-11-26"

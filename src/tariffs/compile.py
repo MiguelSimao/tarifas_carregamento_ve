@@ -15,7 +15,8 @@ from .regulated_fees import (
     TimeRestrictionsDocument,
     VatRatesDocument,
 )
-from .validate import _cross_validate_tariff_doc
+from .validation.tariffs import cross_validate_tariff_doc as _cross_validate_tariff_doc
+from .validation.urls import check_provider_urls
 
 DEFAULT_OUTPUT_PATH = os.path.join("data", "tariffs_main.json")
 
@@ -46,6 +47,11 @@ def main():
         "--no-legacy-csv",
         action="store_true",
         help="Disable legacy CEME CSV export",
+    )
+    parser.add_argument(
+        "--no-check-urls",
+        action="store_true",
+        help="Skip HTTP reachability checks for provider URLs",
     )
     args = parser.parse_args()
 
@@ -255,6 +261,10 @@ def main():
 
     # Exclude any provider that ended up with no plans after expansion
     master_providers = [prov for prov in master_providers if prov.plans]
+
+    # Check provider URLs before stripping source.urls (warn only, continue on failure)
+    if not args.no_check_urls:
+        check_provider_urls(master_providers)
 
     # Strip non-date fields from provider source for JSON export
     for prov in master_providers:

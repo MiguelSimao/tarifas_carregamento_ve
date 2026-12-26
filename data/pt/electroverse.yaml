@@ -33,7 +33,7 @@ providers:
     notes: "Rules provided by João Nunes"
 
   app_id:
-    android: energy.octopus.electricjuice
+    android: energy.octopus.electricjuice.android
   
   plans:
   - name: Base

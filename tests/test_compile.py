@@ -181,6 +181,7 @@ def test_compilation_output(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -304,6 +305,7 @@ def test_provider_merging_and_conflict_detection(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -355,6 +357,7 @@ def test_provider_merging_and_conflict_detection(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         with pytest.raises(SystemExit):
             compile_main()
@@ -465,6 +468,7 @@ def test_compilation_excludes_unpublished_plans(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -545,6 +549,7 @@ def test_compilation_excludes_unpublished_provider_and_empty_plans(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -618,6 +623,7 @@ def test_compile_source_only_exports_dates(tmp_path):
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -705,6 +711,7 @@ def test_byoe_explicit_avg_power_tiered_tariffs_include_regulated_fees(tmp_path)
             "-o",
             output_file,
             "--no-legacy-csv",
+            "--no-check-urls",
         ]
         compile_main()
     finally:
@@ -747,4 +754,103 @@ def test_byoe_explicit_avg_power_tiered_tariffs_include_regulated_fees(tmp_path)
     assert len(iec_tariffs) == 1
     assert iec_tariffs[0]["unit"] == "energy"
     assert iec_tariffs[0]["price"] == 0.001
+
+
+def test_compile_warns_on_broken_urls_and_continues(tmp_path, monkeypatch, capsys):
+    """URL checks should warn on broken/inaccessible URLs and fall back from HEAD 405 to GET without aborting."""
+    import io
+    import sys
+    import urllib.error
+    import urllib.request
+
+    dir_path = tmp_path / "url_check_data"
+    dir_path.mkdir()
+
+    (dir_path / "provider.yaml").write_text(
+        yaml.dump(
+            {
+                "providers": [
+                    {
+                        "name": "UrlTestProvider",
+                        "url": "https://ok.example.test",
+                        "source": {
+                            "urls": [
+                                "https://head-blocked.example.test/tariffs",
+                                "https://broken.example.test/404",
+                                "https://waf-blocked.example.test/",
+                            ],
+                            "last_checked": "2026-12-25",
+                        },
+                        "plans": [
+                            {
+                                "name": "Base",
+                                "networks": [
+                                    {"network_id": "NET1", "tariffs": [{"price": 0.30}]}
+                                ],
+                            }
+                        ],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class _FakeResp(io.BytesIO):
+        status = 200
+
+        def getcode(self):
+            return 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            self.close()
+
+    def _fake_urlopen(req, timeout=10, context=None):
+        url = req.full_url
+        if url == "https://ok.example.test":
+            return _FakeResp()
+        if url == "https://head-blocked.example.test/tariffs":
+            if req.get_method() == "HEAD":
+                raise urllib.error.HTTPError(
+                    url, 405, "Method Not Allowed", {}, None
+                )
+            return _FakeResp()
+        if url == "https://broken.example.test/404":
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        if url == "https://waf-blocked.example.test/":
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        raise urllib.error.URLError("unexpected url")
+
+    monkeypatch.setattr(urllib.request, "urlopen", _fake_urlopen)
+
+    output_file = str(tmp_path / "url_check_out.json")
+    orig_argv = sys.argv
+    try:
+        sys.argv = [
+            "tariffs-compile",
+            "-i",
+            str(dir_path),
+            "-o",
+            output_file,
+            "--no-legacy-csv",
+        ]
+        compile_main()
+    finally:
+        sys.argv = orig_argv
+
+    # Compilation succeeded and wrote output despite the 404
+    assert os.path.exists(output_file)
+    captured = capsys.readouterr().out
+    assert "[WARN] Broken/inaccessible URL for 'UrlTestProvider' (source.urls[1])" in captured
+    assert "https://broken.example.test/404" in captured
+    assert "HTTP 404 Not Found" in captured
+    assert "[SKIP] Could not verify URL for 'UrlTestProvider' (source.urls[2])" in captured
+    assert "https://waf-blocked.example.test/" in captured
+    assert "https://ok.example.test" not in captured
+    assert "https://head-blocked.example.test/tariffs" not in captured
+    assert "1 warning(s), 1 blocked/unverified" in captured
+    assert "Continuing compilation." in captured
 

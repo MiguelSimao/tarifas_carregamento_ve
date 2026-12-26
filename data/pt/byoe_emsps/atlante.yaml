@@ -1,6 +1,5 @@
 providers:
 - name: Atlante
-  url: https://atlante.energy/pt-pt/
   app_ids:
     android: com.atlante.charging
   source:
